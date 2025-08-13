@@ -26,6 +26,7 @@ export const saveBooking = (booking: Booking): boolean => {
             console.warn('Duplicate booking prevented for same date/timeSlot/packageType', booking);
             return false;
         }
+        // لم نعد نمنع نفس الشخص/المتصفح من حجز الباقة الأخرى لنفس التوقيت
         bookings.push(booking);
         localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
         return true;
@@ -119,13 +120,39 @@ export const createBooking = (bookingData: Omit<Booking, 'id' | 'createdAt'>): B
 };
 
 export const canCancelBooking = (booking: Booking): boolean => {
-    const bookingDate = parseLocalDateString(booking.date);
+    const start = getBookingDateAt(booking.date, booking.timeSlot as 'FM' | 'EM' | 'kväll', 'start');
     const now = new Date();
-    const timeDiff = bookingDate.getTime() - now.getTime();
+    const timeDiff = start.getTime() - now.getTime();
     const hoursDiff = timeDiff / (1000 * 60 * 60);
     return hoursDiff >= 48;
 };
 
 const generateBookingId = (): string => {
     return 'booking_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+};
+
+// Helpers to handle time-of-day for each time slot
+export const getTimeWindowForTimeSlot = (timeSlot: 'FM' | 'EM' | 'kväll') => {
+    switch (timeSlot) {
+        case 'FM':
+            return { start: { hour: 9, minute: 0 }, end: { hour: 12, minute: 0 } };
+        case 'EM':
+            return { start: { hour: 13, minute: 0 }, end: { hour: 16, minute: 0 } };
+        case 'kväll':
+            return { start: { hour: 17, minute: 0 }, end: { hour: 20, minute: 0 } };
+        default:
+            return { start: { hour: 0, minute: 0 }, end: { hour: 23, minute: 59 } };
+    }
+};
+
+export const getBookingDateAt = (
+    dateStr: string,
+    timeSlot: 'FM' | 'EM' | 'kväll',
+    which: 'start' | 'end'
+): Date => {
+    const base = parseLocalDateString(dateStr);
+    const { start, end } = getTimeWindowForTimeSlot(timeSlot);
+    const target = which === 'start' ? start : end;
+    const withTime = new Date(base.getFullYear(), base.getMonth(), base.getDate(), target.hour, target.minute, 0, 0);
+    return withTime;
 };

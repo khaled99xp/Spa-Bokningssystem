@@ -17,7 +17,7 @@ const Notification: React.FC<NotificationProps> = ({
     isVisible,
     onClose,
     onConfirm,
-    duration = 3000
+    duration = 4500
 }) => {
     useEffect(() => {
         if (isVisible && type !== 'confirm') {

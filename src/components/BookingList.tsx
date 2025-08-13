@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { getBookings, deleteBooking, canCancelBooking } from '../services/bookingService';
+import { getBookings, deleteBooking, canCancelBooking, getBookingDateAt } from '../services/bookingService';
+import { parseLocalDateString } from '../utils/dateUtils';
 import { spaPackages } from '../data/spaData';
 import { formatPriceWithMoms } from '../utils/priceUtils';
 import Notification from './Notification';
@@ -73,7 +74,7 @@ const BookingList: React.FC = () => {
     };
 
     const formatDate = (dateStr: string) => {
-        return new Date(dateStr).toLocaleDateString('sv-SE', {
+        return parseLocalDateString(dateStr).toLocaleDateString('sv-SE', {
             year: 'numeric',
             month: 'long',
             day: 'numeric',
@@ -106,11 +107,13 @@ const BookingList: React.FC = () => {
                     const canCancel = canCancelBooking(booking);
 
                     // Compute precise status buckets: past vs locked (<48h) vs active
-                    const bookingDate = new Date(booking.date);
                     const now = new Date();
-                    const hoursDiff = (bookingDate.getTime() - now.getTime()) / (1000 * 60 * 60);
-                    const isPast = hoursDiff < 0;
-                    const isLocked = !isPast && !canCancel; // future but within 48h
+                    const slotStart = getBookingDateAt(booking.date, booking.timeSlot as 'FM' | 'EM' | 'kväll', 'start');
+                    const slotEnd = getBookingDateAt(booking.date, booking.timeSlot as 'FM' | 'EM' | 'kväll', 'end');
+                    const isPast = now > slotEnd; // يعتبر ماضيًا فقط بعد انتهاء الفترة بالكامل
+                    const isLocked = !isPast && !canCancel; // مستقبلي لكن أقل من 48 ساعة لبداية الفترة
+
+                    const statusText = canCancel ? 'Avbokningsbar' : (isLocked ? 'Kan ej avbokas' : '');
 
                     return (
                         <div key={booking.id} className="booking-card">
@@ -120,9 +123,11 @@ const BookingList: React.FC = () => {
                                     <span className="date-text">{formatDate(booking.date)}</span>
                                 </div>
                                 <div className="booking-status">
-                                    <span className={`status-badge ${canCancel ? 'active' : isLocked ? 'locked' : 'past'}`}>
-                                        {canCancel ? 'Avbokningsbar' : isLocked ? 'Ej avbokningsbar' : 'Passerad'}
-                                    </span>
+                                    {statusText && (
+                                        <span className={`status-badge ${canCancel ? 'active' : isLocked ? 'locked' : 'past'}`}>
+                                            {statusText}
+                                        </span>
+                                    )}
                                 </div>
                             </div>
 
@@ -173,9 +178,10 @@ const BookingList: React.FC = () => {
                                 </div>
                             )}
 
+                            {/* للحجوزات الماضية، نعرض أنها مضت دون استخدام كلمة passerad */}
                             {!canCancel && !isLocked && (
                                 <div className="past-booking-notice">
-                                    Denna bokning har redan passerat
+                                    Förbi
                                 </div>
                             )}
                         </div>

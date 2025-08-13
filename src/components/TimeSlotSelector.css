@@ -121,12 +121,18 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
+    align-items: stretch;
 }
 
 .package-container {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+/* عندما تظهر تفاصيل الحجز، اجعل الحاوية تمتد بعرض عموديْن (عرض الباقتين) */
+.package-options .package-container:has(.booking-details-box) {
+    grid-column: 1 / -1;
 }
 
 .package-option {
@@ -257,6 +263,9 @@
     font-size: 14px;
 }
 
+/* نص مخصص لحالة منع نفس العميل من الباقة الثانية */
+/* النصوص الخاصة بمنع نفس العميل من الباقة الثانية تم حذفها */
+
 /* Booking Details Box */
 .booking-details-box {
     height: 90px;
@@ -271,6 +280,31 @@
     box-shadow: var(--shadow-md);
     position: relative;
     overflow: hidden;
+    width: 100%;
+}
+
+/* اجعل details-content يتمدّد بعرض عمودي الباقتين فقط عندما يظهر داخل booking-details-box */
+/* details row below paket grid */
+.time-slot-details {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    /* محتوى تفاصيل يسار | زر يمين */
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-accent) 100%);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-md);
+}
+
+/* على الشاشات الكبيرة، يمكن توسيع details-content أكثر وترك الزر بعرضه الطبيعي */
+@media (min-width: 1024px) {
+    .time-slot-details {
+        padding: 16px 18px;
+    }
 }
 
 .booking-details-box::before {
@@ -288,6 +322,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    padding: 14px 10px;
+    /* زيادة المسافة أعلى/أسفل */
 }
 
 .price-summary {
@@ -297,13 +333,13 @@
 }
 
 .price-label {
-    font-size: 12px;
+    font-size: 11px;
     color: #64748b;
     font-weight: 500;
 }
 
 .price-value {
-    font-size: 16px;
+    font-size: 15px;
     color: #2c3e50;
     font-weight: 700;
 }
@@ -317,6 +353,36 @@
     font-size: 11px;
     color: #10b981;
     font-weight: 500;
+}
+
+/* طلب: توسيط نص الإلغاء وجعله باللون الأحمر داخل صف التفاصيل */
+.time-slot-details .conditions {
+    justify-content: center;
+    width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+.time-slot-details .condition-text {
+    color: #ef4444;
+    /* أحمر */
+    font-weight: 700;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* تموضع العناصر داخل شبكة details: النص في العمود الأول بمنتصف أفقي، الزر في العمود الثاني يمين */
+.time-slot-details .details-content {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+}
+
+.time-slot-details .boka-details-btn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
 }
 
 .boka-details-btn {
@@ -361,6 +427,30 @@
 }
 
 /* Responsive design */
+@media (min-width: 1024px) {
+    .details-content {
+        padding: 1px 1px;
+    }
+
+    .price-label {
+        font-size: 10px;
+    }
+
+    .price-value {
+        font-size: 14px;
+    }
+
+    .condition-text {
+        font-size: 10px;
+    }
+
+    .time-slot-details .condition-text {
+        font-size: 16px;
+    }
+}
+
+
+
 @media (max-width: 768px) {
     .time-slot-selector {
         padding: 0;

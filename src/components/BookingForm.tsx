@@ -163,7 +163,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                 onBookingComplete();
             }, 2000);
         } else {
-            showNotification('Tiden är redan bokad för detta paket. Välj en annan tid eller paket.', 'error');
+            showNotification('Tiden är redan bokad. Välj en annan tid eller paket.', 'error');
         }
     };
 
