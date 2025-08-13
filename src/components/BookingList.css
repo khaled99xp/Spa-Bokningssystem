@@ -122,7 +122,7 @@
     color: #92400e;
 }
 
-/* Locked (framtida men <48h): visa شارة توضيحية مختلفة */
+/* Låst (framtida men <48h): visa en annan badge */
 .status-badge.locked {
     background: #fee2e2;
     color: #b91c1c;

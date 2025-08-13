@@ -173,7 +173,7 @@ body::before {
   box-sizing: border-box;
   width: 100%;
   overflow-x: hidden;
-  /* منع تمدد الهيدر أفقياً */
+  /* Förhindra att header sträcker sig horisontellt */
 }
 
 .header-left {
@@ -216,7 +216,7 @@ body::before {
   gap: 10px;
   max-width: 100%;
   overflow-x: auto;
-  /* لو زادت الأزرار لا توسّع الصفحة */
+  /* Om knapparna ökar, bredda inte sidan */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -307,7 +307,7 @@ body::before {
   max-width: 440px;
 }
 
-/* تقليل الحشوة داخل التقويم عندما يعرض كمربع منبثق */
+/* Minska padding inuti kalendern när den visas som modal */
 .calendar-modal .calendar-full {
   padding: 18px;
 }
@@ -362,7 +362,7 @@ body::before {
   overflow: hidden;
 }
 
-/* تصغير صندوق booking-form في الصفحة الرئيسية فقط */
+/* Krymp booking-form rutan endast på startsidan */
 .landing-hero .booking-form {
   max-width: 420px;
   padding: 24px;
@@ -540,7 +540,7 @@ body::before {
 .calendar-content .calendar-grid {
   width: 100%;
   max-width: 320px;
-  /* يبقي العرض ثابتًا على الشاشات الكبيرة لتجنّب فروقات التقسيم */
+  /* Håll bredden stabil på stora skärmar för att undvika layoutskillnader */
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
@@ -585,12 +585,12 @@ body::before {
   margin-bottom: 12px;
   width: 100%;
   align-items: center;
-  /* توسيط عمودي لعناوين الأيام داخل الشبكة */
+  /* Vertikal centrering av veckodagsrubriker i grid */
 }
 
 .weekday {
   display: flex;
-  /* توسيط أدق يطابق خلايا الأيام */
+  /* Snävare centrering som matchar dagcellerna */
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -648,10 +648,10 @@ body::before {
   transform: translateY(-2px);
 }
 
-/* Hover أولوية للأيام المتاحة: حد أخضر وأعرض قليلاً */
+/* Hover-prio för lediga dagar: grön kant något bredare */
 .calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday):hover {
   border-color: #059669;
-  /* أخضر داكن */
+  /* Mörkgrön */
   border-width: 3px;
 }
 
@@ -667,7 +667,7 @@ body::before {
   font-weight: 800;
   border-color: var(--success-color);
   border-width: 3px;
-  /* يبقى الحد العريض لليوم المحدد فقط بعد النقر */
+  /* Bred kant stannar kvar endast för vald dag efter klick */
 }
 
 .calendar-day.past {
@@ -688,39 +688,39 @@ body::before {
   color: white;
   cursor: not-allowed;
   background: #ef4444;
-  /* أحمر فقط للعطل الرسمية */
+  /* Röd endast för officiella helgdagar */
 }
 
-/* منع أي تأثير hover يغيّر لون خلفية العطل الرسمية */
+/* Förhindra hover-effekt som ändrar bakgrundsfärg för helgdagar */
 .calendar-day.holiday:hover {
   background: #ef4444;
   border-color: #cbd5e0;
-  /* احتفاظ بحد الرمادي الخفيف */
+  /* Behåll tunn grå kant */
   transform: none;
 }
 
-/* اليوم المتاح في التقويم الجانبي: حد أخضر رفيع وخلفية بيضاء */
+/* Ledig dag i sidokalender: tunn grön kant och vit bakgrund */
 .calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
   background: #ffffff;
   border: 2px solid #10b981;
 }
 
-/* رقم اليوم المتاح يكون أخضر */
+/* Sifferfärg grön för lediga dagar */
 .calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
   color: #059669;
-  /* نص أخضر للأيام المتاحة */
+  /* Grön text för lediga dagar */
 }
 
-/* الأيام غير القابلة للحجز: حدود رمادية رفيعة */
+/* Icke bokningsbara dagar: tunn grå kant */
 .calendar-day.monday,
 .calendar-day.weekend,
 .calendar-day.holiday,
 .calendar-day.past {
   border: 2px solid #cbd5e0;
-  /* رمادي */
+  /* Grå */
 }
 
-/* فقاعة Tooltip */
+/* Tooltip-bubbla */
 .day-tooltip {
   position: absolute;
   bottom: 110%;
@@ -771,13 +771,13 @@ body::before {
   border-color: #6b7280 transparent transparent transparent;
 }
 
-/* تأكيد بقاء الحد العريض بعد النقر على اليوم المحدد */
+/* Säkra att bred kant stannar efter klick på vald dag */
 .calendar-day.selected {
   border-width: 3px !important;
   border-color: var(--success-color) !important;
 }
 
-/* اجعل قاعدة التحديد تتغلب على قاعدة اليوم المتاح إن جاءت بعدها في الكاسكيد */
+/* Låt selected-regeln vinna över open-day om den kommer senare i kaskaden */
 .calendar-day.selected:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
   border-width: 3px !important;
   border-color: var(--success-color) !important;
@@ -1061,7 +1061,7 @@ body::before {
 
 @media (max-width: 768px) {
 
-  /* على الموبايل نسمح للعرض أن يكون مرنًا قليلاً */
+  /* På mobil tillåter vi viss flexibel bredd */
   .calendar-content .calendar-weekdays,
   .calendar-content .calendar-grid {
     max-width: 100%;
@@ -1095,9 +1095,9 @@ body::before {
     justify-content: center;
     gap: 8px;
     flex-wrap: nowrap;
-    /* جميع الأزرار على نفس المستوى */
+    /* Alla knappar på samma nivå */
     overflow-x: auto;
-    /* لو زادت الأزرار، يسمح بالتمرير داخل النافبار فقط */
+    /* Vid fler knappar: tillåt scroll inuti navbar enbart */
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
   }

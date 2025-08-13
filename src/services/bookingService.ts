@@ -16,7 +16,7 @@ export const getBookings = (): Booking[] => {
 export const saveBooking = (booking: Booking): boolean => {
     try {
         const bookings = getBookings();
-        // Enforce business rule: A single package can be booked only once per time slot per day
+        // Affärsregel: ett paket kan bokas endast en gång per tidslucka och dag
         const duplicate = bookings.some(b =>
             b.date === booking.date &&
             b.timeSlot === booking.timeSlot &&
@@ -26,7 +26,7 @@ export const saveBooking = (booking: Booking): boolean => {
             console.warn('Duplicate booking prevented for same date/timeSlot/packageType', booking);
             return false;
         }
-        // لم نعد نمنع نفس الشخص/المتصفح من حجز الباقة الأخرى لنفس التوقيت
+        // Vi hindrar inte längre samma person/webbläsare från att boka det andra paketet för samma tidslucka
         bookings.push(booking);
         localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
         return true;
@@ -90,17 +90,7 @@ export const getDayAvailability = (dateStr: string, holidays: SwedishHoliday[]):
         timeSlots
     };
 
-    console.log('getDayAvailability:', {
-        dateStr,
-        date: date.toISOString(),
-        dayOfWeek: date.getDay(),
-        dayName: date.toLocaleDateString('en-US', { weekday: 'long' }),
-        isMondayDay,
-        isHolidayDay: isOfficialHolidayDay,
-        holidaysCount: holidays?.length || 0,
-        matchingHoliday: matchedHoliday,
-        result
-    });
+    // debug: getDayAvailability
 
     return result;
 };

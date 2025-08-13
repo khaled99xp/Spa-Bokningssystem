@@ -1,7 +1,7 @@
 export interface SpaPackage {
   type: 'varm' | 'kall';
   name: string;
-  duration: number; // في الدقائق
+  duration: number; // i minuter
   price: number;
 }
 

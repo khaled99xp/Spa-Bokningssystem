@@ -40,7 +40,13 @@
 
 .booking-form-page .booking-form {
     /* main form card */
-    composes: card;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .booking-form-page .sidebar {
@@ -53,8 +59,13 @@
 
 .booking-form-page .booking-summary {
     /* summary card */
-    composes: card;
-    background: var(--bg-accent);
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* Header */
@@ -338,15 +349,15 @@
     padding: 20px 0;
     margin: 0;
     overflow-x: hidden;
-    /* منع سكرول أفقي */
+    /* Förhindra horisontell scroll */
 }
 
 .booking-form-page .main-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    /* محتوى + قائمة جانبية ثابتة العرض */
+    /* Innehåll + sidopanel med fast bredd */
     column-gap: 48px;
-    /* مسافة أكبر بين العمودين */
+    /* Större mellanrum mellan kolumnerna */
     row-gap: 0;
     max-width: 1120px;
     margin: 0 auto;
@@ -369,10 +380,10 @@
     padding: 0;
     height: fit-content;
     position: sticky;
-    /* تبقى ثابتة أثناء التمرير */
+    /* Förblir fast under scroll */
     top: 24px;
     width: 360px;
-    /* ثبات العرض */
+    /* Fast bredd */
 }
 
 /* Form Header */

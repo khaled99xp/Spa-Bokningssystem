@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { DayAvailability, SpaPackage } from '../types';
+import { TIME_SLOTS, TIME_SLOT_LABELS } from '../constants';
 import { spaPackages } from '../data/spaData';
-import { getDayAvailability } from '../services/bookingService';
+import { getDayAvailability, getBookingDateAt } from '../services/bookingService';
 import { formatDateLocal } from '../utils/dateUtils';
 import { formatPriceWithMoms } from '../utils/priceUtils';
 import Icon from './Icon';
+import { sv } from '../i18n/sv';
 import './TimeSlotSelector.css';
 
 interface TimeSlotSelectorProps {
@@ -28,7 +30,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
         if (selectedDate) {
             const dateStr = formatDateLocal(selectedDate);
             const dayAvailability = getDayAvailability(dateStr, holidays);
-            console.log('Date:', dateStr, 'Availability:', dayAvailability);
+            // debug: availability
             setAvailability(dayAvailability);
         } else {
             setAvailability(null);
@@ -43,38 +45,22 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
         onSelectionChange(timeSlot, packageType);
     };
 
-    const isTimeSlotAvailable = (timeSlot: 'FM' | 'EM' | 'kväll', packageType: 'varm' | 'kall') => {
-        if (!availability || !availability.isOpen) return false;
-        // إذا كان أحد الباقتين محجوزًا من نفس العميل لنفس الفترة، نعطّل الباقة الأخرى مبكرًا
-        try {
-            const clientId = localStorage.getItem('spa_client_id');
-            if (clientId) {
-                const raw = localStorage.getItem('spa_bookings');
-                const bookings = raw ? JSON.parse(raw) : [];
-                const alreadyBookedThisSlotByClient = bookings.some((b: any) => b.date === formatDateLocal(selectedDate!) && b.timeSlot === timeSlot && b.clientId === clientId);
-                if (alreadyBookedThisSlotByClient) {
-                    return false;
-                }
-            }
-        } catch { }
-        return availability.timeSlots[timeSlot][packageType];
-    };
+    // Vi har tagit bort all logik som förhindrar tidig blockering baserat på klientidentitet
 
-    const getTimeSlotLabel = (timeSlot: 'FM' | 'EM' | 'kväll') => {
-        switch (timeSlot) {
-            case 'FM': return 'Förmiddag (09:00-12:00)';
-            case 'EM': return 'Eftermiddag (13:00-16:00)';
-            case 'kväll': return 'Kväll (17:00-20:00)';
-            default: return timeSlot;
-        }
-    };
+    const getTimeSlotLabel = (timeSlot: 'FM' | 'EM' | 'kväll') => TIME_SLOT_LABELS[timeSlot];
 
     const getPackageInfo = (packageType: 'varm' | 'kall'): SpaPackage | null => {
         return spaPackages.find(pkg => pkg.type === packageType) || null;
     };
 
-    // لم نعد نحظر مبكرًا بناءً على حجز سابق لنفس الفترة
-    const clientHasBookingForSlot = (_timeSlot: 'FM' | 'EM' | 'kväll'): boolean => false;
+    // Markera tidsluckan som "förbi" så snart aktuell tid når dess start
+    const isExpired = (timeSlot: 'FM' | 'EM' | 'kväll'): boolean => {
+        if (!selectedDate) return false;
+        const dateStr = formatDateLocal(selectedDate);
+        const slotStart = getBookingDateAt(dateStr, timeSlot, 'start');
+        const now = new Date();
+        return now >= slotStart;
+    };
 
     if (!selectedDate) {
         return (
@@ -98,15 +84,14 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
         );
     }
 
-    // Debug log
-    console.log('TimeSlotSelector received date:', selectedDate.toISOString(), selectedDate.toLocaleDateString('sv-SE'));
+    // debug: selected date
 
     return (
         <div className="time-slot-selector">
             <div className="selector-header">
-                <h3>Välj ett spa-paket</h3>
+                <h3>{sv.labels.väljSpaPaket}</h3>
                 <p className="search-summary">
-                    Du har valt {selectedDate.toLocaleDateString('sv-SE', {
+                    {sv.common.valdDatum}: {selectedDate.toLocaleDateString('sv-SE', {
                         day: 'numeric',
                         month: 'short',
                         weekday: 'long'
@@ -115,10 +100,9 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
             </div>
 
             <div className="time-slots-section">
-                <h4>Tillgängliga paket:</h4>
+                <h4>{sv.labels.tillgängligaPaket}</h4>
                 <div className="time-slots-grid">
-                    {(['FM', 'EM', 'kväll'] as const).map((timeSlot) => {
-                        const blockedByClient = clientHasBookingForSlot(timeSlot);
+                    {(TIME_SLOTS as readonly ('FM' | 'EM' | 'kväll')[]).map((timeSlot) => {
                         return (
                             <div key={timeSlot} className="time-slot-group">
                                 <h5>
@@ -128,7 +112,8 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
                                 <div className="package-options">
                                     {(['varm', 'kall'] as const).map((packageType) => {
                                         const isGloballyAvailable = availability.timeSlots[timeSlot][packageType];
-                                        const isAvailable = availability.isOpen && isGloballyAvailable;
+                                        const expired = isExpired(timeSlot);
+                                        const isAvailable = availability.isOpen && isGloballyAvailable && !expired;
                                         const packageInfo = getPackageInfo(packageType);
                                         const isSelected = selectedTimeSlot === timeSlot && selectedPackage === packageType;
 
@@ -157,7 +142,7 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
                                                     </div>
                                                     {!isAvailable && (
                                                         <div className="unavailable-overlay">
-                                                            <span>Bokad</span>
+                                                            <span>{expired ? 'Förbi' : 'Bokad'}</span>
                                                         </div>
                                                     )}
                                                 </button>
@@ -171,14 +156,14 @@ const TimeSlotSelector: React.FC<TimeSlotSelectorProps> = ({
                                     <div className="time-slot-details">
                                         <div className="details-content">
                                             <div className="price-summary">
-                                                <span className="price-label">Dagens pris:</span>
-                                                <span className="price-value">{formatPriceWithMoms(getPackageInfo(selectedPackage)!.price)} för 2 vuxna</span>
+                                                <span className="price-label">{sv.labels.dagensPris}</span>
+                                                <span className="price-value">{formatPriceWithMoms(getPackageInfo(selectedPackage)!.price)} {sv.labels.för2Vuxna}</span>
                                             </div>
                                         </div>
                                         <div className="conditions">
-                                            <span className="condition-text">Fri avbokning fram till {new Date(selectedDate.getTime() - 24 * 60 * 60 * 1000).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })}</span>
+                                            <span className="condition-text">{sv.labels.friAvbokningFramTill} {new Date(selectedDate.getTime() - 24 * 60 * 60 * 1000).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })}</span>
                                         </div>
-                                        <button onClick={onBookingClick} className="boka-details-btn">Boka</button>
+                                        <button onClick={onBookingClick} className="boka-details-btn">{sv.common.boka}</button>
                                     </div>
                                 )}
                             </div>

@@ -130,7 +130,7 @@
     gap: 10px;
 }
 
-/* عندما تظهر تفاصيل الحجز، اجعل الحاوية تمتد بعرض عموديْن (عرض الباقتين) */
+/* När bokningsdetaljer visas, låt behållaren spänna över två kolumner (båda paketen) */
 .package-options .package-container:has(.booking-details-box) {
     grid-column: 1 / -1;
 }
@@ -283,13 +283,13 @@
     width: 100%;
 }
 
-/* اجعل details-content يتمدّد بعرض عمودي الباقتين فقط عندما يظهر داخل booking-details-box */
+/* Låt details-content uppta bredd över paket-rutnätet när den visas */
 /* details row below paket grid */
 .time-slot-details {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto auto;
-    /* محتوى تفاصيل يسار | زر يمين */
+    /* Detaljinnehåll vänster | knapp höger */
     align-items: center;
     gap: 16px;
     margin-top: 12px;
@@ -300,7 +300,7 @@
     box-shadow: var(--shadow-md);
 }
 
-/* على الشاشات الكبيرة، يمكن توسيع details-content أكثر وترك الزر بعرضه الطبيعي */
+/* På stora skärmar, utöka details-content och låt knappen behålla sin bredd */
 @media (min-width: 1024px) {
     .time-slot-details {
         padding: 16px 18px;
@@ -323,7 +323,7 @@
     flex-direction: column;
     gap: 8px;
     padding: 14px 10px;
-    /* زيادة المسافة أعلى/أسفل */
+    /* Mer vertikal padding */
 }
 
 .price-summary {
@@ -355,7 +355,7 @@
     font-weight: 500;
 }
 
-/* طلب: توسيط نص الإلغاء وجعله باللون الأحمر داخل صف التفاصيل */
+/* Centrera avbokningstext och gör den röd inne i details-raden */
 .time-slot-details .conditions {
     justify-content: center;
     width: 100%;
@@ -365,13 +365,13 @@
 
 .time-slot-details .condition-text {
     color: #ef4444;
-    /* أحمر */
+    /* Röd */
     font-weight: 700;
     text-align: center;
     font-size: 14px;
 }
 
-/* تموضع العناصر داخل شبكة details: النص في العمود الأول بمنتصف أفقي، الزر في العمود الثاني يمين */
+/* Placering i details-grid: text i första kolumnen, knapp i andra kolumnen till höger */
 .time-slot-details .details-content {
     grid-column: 1;
     grid-row: 1;

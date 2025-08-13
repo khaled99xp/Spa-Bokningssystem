@@ -4,6 +4,7 @@ import { parseLocalDateString } from '../utils/dateUtils';
 import { spaPackages } from '../data/spaData';
 import { formatPriceWithMoms } from '../utils/priceUtils';
 import Notification from './Notification';
+import { sv } from '../i18n/sv';
 import './BookingList.css';
 
 const BookingList: React.FC = () => {
@@ -97,7 +98,7 @@ const BookingList: React.FC = () => {
     return (
         <div className="booking-list-container">
             <div className="booking-list-header">
-                <h2>Mina bokningar</h2>
+                <h2>{sv.bookings.listaTitel}</h2>
                 <p>Du har {bookings.length} bokning{bookings.length !== 1 ? 'ar' : ''}</p>
             </div>
 
@@ -108,12 +109,11 @@ const BookingList: React.FC = () => {
 
                     // Compute precise status buckets: past vs locked (<48h) vs active
                     const now = new Date();
-                    const slotStart = getBookingDateAt(booking.date, booking.timeSlot as 'FM' | 'EM' | 'kväll', 'start');
                     const slotEnd = getBookingDateAt(booking.date, booking.timeSlot as 'FM' | 'EM' | 'kväll', 'end');
-                    const isPast = now > slotEnd; // يعتبر ماضيًا فقط بعد انتهاء الفترة بالكامل
-                    const isLocked = !isPast && !canCancel; // مستقبلي لكن أقل من 48 ساعة لبداية الفترة
+                    const isPast = now > slotEnd; // Betraktas som förbi först efter att tidsluckan är helt slut
+                    const isLocked = !isPast && !canCancel; // Framtida men mindre än 48 timmar till start
 
-                    const statusText = canCancel ? 'Avbokningsbar' : (isLocked ? 'Kan ej avbokas' : '');
+                    const statusText = canCancel ? sv.bookings.avbokningsbar : (isLocked ? sv.bookings.kanEjAvbokas : sv.bookings.förbi);
 
                     return (
                         <div key={booking.id} className="booking-card">
@@ -164,24 +164,24 @@ const BookingList: React.FC = () => {
                                         onClick={() => handleCancelBooking(booking)}
                                         className="cancel-btn"
                                     >
-                                        Avbryt bokning
+                                        {sv.bookings.avbryt}
                                     </button>
                                     <div className="cancellation-notice">
-                                        Du kan avbryta bokningen fram till 48 timmar före
+                                        {sv.bookings.regler48h}
                                     </div>
                                 </div>
                             )}
 
                             {!canCancel && isLocked && (
                                 <div className="locked-booking-notice">
-                                    Kan ej avbokas (mindre än 48 timmar kvar)
+                                    {sv.bookings.låstMindre48}
                                 </div>
                             )}
 
-                            {/* للحجوزات الماضية، نعرض أنها مضت دون استخدام كلمة passerad */}
+                            {/* För bokningar som är förbi visar vi en neutral markering */}
                             {!canCancel && !isLocked && (
                                 <div className="past-booking-notice">
-                                    Förbi
+                                    {sv.bookings.förbi}
                                 </div>
                             )}
                         </div>

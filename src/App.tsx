@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import TimeSlotSelector from './components/TimeSlotSelector';
-import BookingForm from './components/BookingForm';
-import BookingList from './components/BookingList';
 import SpaCalendar from './components/SpaCalendar';
+import LandingPage from './pages/LandingPage';
+import BookingSelectionPage from './pages/BookingSelectionPage';
+import BookingFormPage from './pages/BookingFormPage';
+import BookingsListPage from './pages/BookingsListPage';
 import Icon from './components/Icon';
+import { sv } from './i18n/sv';
 import './App.css';
 import { formatDateLocal, parseLocalDateString } from './utils/dateUtils';
 import { getDayAvailability } from './services/bookingService';
+import { useHolidays } from './hooks/useHolidays';
+import { SWEDISH_MONTHS } from './constants';
+
 
 type View = 'landing' | 'booking-selection' | 'booking' | 'bookings';
 
@@ -32,9 +38,10 @@ const App: React.FC = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
 
+  const holidaysHook = useHolidays(currentYear);
   useEffect(() => {
-    loadHolidays();
-  }, []);
+    setHolidays(holidaysHook.holidays);
+  }, [holidaysHook.holidays]);
 
   // Save view on change so refresh keeps same page
   useEffect(() => {
@@ -53,20 +60,7 @@ const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const loadHolidays = async () => {
-    try {
-      const currentYear = new Date().getFullYear();
-      const response = await fetch(`https://api.dryg.net/dagar/v2.1/${currentYear}`);
-      const data = await response.json();
-      console.log('Loaded holidays:', data.dagar?.length || 0, 'holidays');
-      console.log('First few holidays:', data.dagar?.slice(0, 3));
-      setHolidays(data.dagar || []);
-    } catch (error) {
-      console.error('Fel vid laddning av helgdagar:', error);
-      // Set empty array if API fails
-      setHolidays([]);
-    }
-  };
+  // holidays are loaded via useHolidays
 
   const handleSelectionChange = (timeSlot: 'FM' | 'EM' | 'kväll' | null, packageType: 'varm' | 'kall' | null) => {
     setSelectedTimeSlot(timeSlot);
@@ -109,24 +103,11 @@ const App: React.FC = () => {
 
   // Reload holidays when the year changes (ensures proper holiday coloring across years)
   useEffect(() => {
-    const fetchYear = async () => {
-      try {
-        const response = await fetch(`https://api.dryg.net/dagar/v2.1/${currentYear}`);
-        const data = await response.json();
-        setHolidays(data.dagar || []);
-      } catch (e) {
-        // keep previous holidays on failure
-      }
-    };
-    fetchYear();
+    // handled by useHolidays
   }, [currentYear]);
 
   const getMonthName = (month: number) => {
-    const months = [
-      'Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni',
-      'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'
-    ];
-    return months[month];
+    return SWEDISH_MONTHS[month];
   };
 
   const generateCalendarDays = () => {
@@ -166,7 +147,7 @@ const App: React.FC = () => {
       if (isToday) dayClass += " today";
       if (isSelected) dayClass += " selected";
       if (isPast) dayClass += " past";
-      // إذا كان يوم عطلة رسمية، نعطي الأولوية لونه الأحمر
+      // Om det är en officiell helgdag, ge röd färg prioritet
       if (isHoliday) {
         dayClass += " holiday";
       } else {
@@ -177,19 +158,19 @@ const App: React.FC = () => {
       let tooltipText = '';
       let tooltipType: 'available' | 'closed' = 'available';
       if (isHoliday) {
-        tooltipText = 'Röd dag – Stängd';
+        tooltipText = sv.calendar.rödDagStängd;
         tooltipType = 'closed';
       } else if (isMonday) {
-        tooltipText = 'Måndag – Stängd';
+        tooltipText = sv.calendar.måndagStängd;
         tooltipType = 'closed';
       } else if (isPast) {
-        tooltipText = 'Stängd';
+        tooltipText = sv.calendar.stängd;
         tooltipType = 'closed';
       } else if (availability?.isOpen) {
-        tooltipText = 'Ledig';
+        tooltipText = sv.calendar.ledig;
         tooltipType = 'available';
       } else {
-        tooltipText = 'Stängd';
+        tooltipText = sv.calendar.stängd;
         tooltipType = 'closed';
       }
 
@@ -223,204 +204,40 @@ const App: React.FC = () => {
 
 
 
-  const renderLandingPage = () => {
-    return (
-      <div className="landing-page">
-        <div className="landing-hero">
-          <div className="hero-content">
-            <h1>Spa Haven</h1>
-            <p>Boka din spa-upplevelse enkelt och snabbt</p>
-
-            <div className="booking-form">
-              <div className="date-input-group">
-                <label htmlFor="booking-date">Välj datum:</label>
-                <input
-                  type="text"
-                  id="booking-date"
-                  value={selectedDate.toLocaleDateString('sv-SE', { year: 'numeric', month: 'long', day: 'numeric' })}
-                  readOnly
-                  onClick={() => setIsCalendarOpen(true)}
-                  className="date-input"
-                />
-              </div>
-
-              {isCalendarOpen && (
-                <div className="calendar-overlay">
-                  <div className="calendar-modal">
-                    <div className="calendar-full">
-                      <div className="calendar-header">
-                        <h3>Välj datum</h3>
-                        <button
-                          onClick={() => setIsCalendarOpen(false)}
-                          className="close-calendar-btn"
-                        >
-                          ✕
-                        </button>
-                      </div>
-                      <div className="calendar-content">
-                        <div className="calendar-navigation">
-                          <button
-                            onClick={handlePreviousMonth}
-                            className="month-nav-btn"
-                          >
-                            ←
-                          </button>
-                          <span className="current-month-year">
-                            {getMonthName(currentMonth)} {currentYear}
-                          </span>
-                          <button
-                            onClick={handleNextMonth}
-                            className="month-nav-btn"
-                          >
-                            →
-                          </button>
-                        </div>
-                        <div className="calendar-weekdays">
-                          <div className="weekday">Mån</div>
-                          <div className="weekday">Tis</div>
-                          <div className="weekday">Ons</div>
-                          <div className="weekday">Tor</div>
-                          <div className="weekday">Fre</div>
-                          <div className="weekday">Lör</div>
-                          <div className="weekday">Sön</div>
-                        </div>
-                        <div className="calendar-grid">
-                          {generateCalendarDays()}
-                        </div>
-                        <button
-                          onClick={() => setIsCalendarOpen(false)}
-                          className="btn btn-primary"
-                        >
-                          Klar
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <button
-                onClick={() => setCurrentView('booking-selection')}
-                className="btn btn-primary boka-btn"
-              >
-                Boka
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
+  const renderLandingPage = () => (
+    <LandingPage
+      selectedDate={selectedDate}
+      isCalendarOpen={isCalendarOpen}
+      currentMonth={currentMonth}
+      currentYear={currentYear}
+      onOpenCalendar={() => setIsCalendarOpen(true)}
+      onCloseCalendar={() => setIsCalendarOpen(false)}
+      onPrevMonth={handlePreviousMonth}
+      onNextMonth={handleNextMonth}
+      getMonthName={getMonthName}
+      generateCalendarDays={generateCalendarDays}
+      onGoToBookingSelection={() => setCurrentView('booking-selection')}
+    />
+  );
 
 
 
-  const renderBookingSelectionPage = () => {
-    return (
-      <div className="booking-selection-page">
-        <div className="main-layout">
-          <div className="main-content">
-            <TimeSlotSelector
-              selectedDate={selectedDate}
-              holidays={holidays}
-              onSelectionChange={handleSelectionChange}
-              onBookingClick={() => setCurrentView('booking')}
-            />
-          </div>
-
-          <div className="sidebar">
-            {isCalendarOpen ? (
-              <div className="calendar-full">
-                <div className="calendar-header">
-                  <h3>Välj nytt datum</h3>
-                  <button
-                    onClick={() => setIsCalendarOpen(false)}
-                    className="close-calendar-btn"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <div className="calendar-content">
-                  <div className="calendar-navigation">
-                    <button
-                      onClick={handlePreviousMonth}
-                      className="month-nav-btn"
-                    >
-                      ←
-                    </button>
-                    <span className="current-month-year">
-                      {getMonthName(currentMonth)} {currentYear}
-                    </span>
-                    <button
-                      onClick={handleNextMonth}
-                      className="month-nav-btn"
-                    >
-                      →
-                    </button>
-                  </div>
-                  <div className="calendar-weekdays">
-                    <div className="weekday">Mån</div>
-                    <div className="weekday">Tis</div>
-                    <div className="weekday">Ons</div>
-                    <div className="weekday">Tor</div>
-                    <div className="weekday">Fre</div>
-                    <div className="weekday">Lör</div>
-                    <div className="weekday">Sön</div>
-                  </div>
-                  <div className="calendar-grid">
-                    {generateCalendarDays()}
-                  </div>
-                  <button
-                    onClick={() => {
-                      setIsCalendarOpen(false);
-                    }}
-                    className="btn btn-primary"
-                  >
-                    Fortsätt
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="booking-summary">
-                <h3>Valt datum</h3>
-                <div className="summary-details">
-                  <div className="date-info">
-                    <div className="date-item">
-                      <span className="date-label">Datum:</span>
-                      <span className="date-value">
-                        {selectedDate.toLocaleDateString('sv-SE', {
-                          day: 'numeric',
-                          month: 'short',
-                          weekday: 'long'
-                        })}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="booking-info">
-                    <div className="info-item">
-                      <span className="info-label">Typ:</span>
-                      <span className="info-value">Spa-behandling</span>
-                    </div>
-                    <div className="info-item">
-                      <span className="info-label">Tid:</span>
-                      <span className="info-value">Välj tidsperiod</span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={handleChangeDate}
-                    className="btn btn-secondary change-search-btn"
-                  >
-                    Ändra datum
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
+  const renderBookingSelectionPage = () => (
+    <BookingSelectionPage
+      selectedDate={selectedDate}
+      holidays={holidays}
+      isCalendarOpen={isCalendarOpen}
+      currentMonth={currentMonth}
+      currentYear={currentYear}
+      onPrevMonth={handlePreviousMonth}
+      onNextMonth={handleNextMonth}
+      getMonthName={getMonthName}
+      generateCalendarDays={generateCalendarDays}
+      onChangeDate={() => setIsCalendarOpen(!isCalendarOpen)}
+      onSelectionChange={handleSelectionChange}
+      onGoToBooking={() => setCurrentView('booking')}
+    />
+  );
 
   const renderCurrentView = () => {
     switch (currentView) {
@@ -431,22 +248,16 @@ const App: React.FC = () => {
         return renderBookingSelectionPage();
       case 'booking':
         return (
-          <div className="booking-form-page">
-            <BookingForm
-              selectedDate={selectedDate}
-              selectedTimeSlot={selectedTimeSlot!}
-              selectedPackage={selectedPackage!}
-              onBookingComplete={handleBookingComplete}
-              onCancel={handleCancelBooking}
-            />
-          </div>
+          <BookingFormPage
+            selectedDate={selectedDate}
+            selectedTimeSlot={selectedTimeSlot!}
+            selectedPackage={selectedPackage!}
+            onBookingComplete={handleBookingComplete}
+            onCancel={handleCancelBooking}
+          />
         );
       case 'bookings':
-        return (
-          <div className="bookings-list-page">
-            <BookingList />
-          </div>
-        );
+        return <BookingsListPage />;
       default:
         return renderLandingPage();
     }
@@ -490,13 +301,13 @@ const App: React.FC = () => {
               className={`nav-btn ${currentView === 'landing' ? 'active' : ''}`}
               onClick={() => setCurrentView('landing')}
             >
-              HEM
+              {sv.nav.hem}
             </button>
             <button
               className={`nav-btn ${currentView === 'bookings' ? 'active' : ''}`}
               onClick={() => setCurrentView('bookings')}
             >
-              BOKNINGAR
+              {sv.nav.bokningar}
             </button>
           </nav>
         </div>

@@ -144,7 +144,7 @@
 
 .calendar-tile.monday-closed {
     background: #6b7280 !important;
-    /* رمادي للأيام المغلقة العادية */
+    /* Grå för vanliga stängda dagar */
     color: white !important;
     cursor: not-allowed !important;
     opacity: 0.7;
@@ -163,18 +163,18 @@
     background: white !important;
     color: inherit !important;
     border: 2px solid #10b981 !important;
-    /* حدود خضراء رفيعة لليوم المتاح */
+    /* Tunn grön kant för ledig dag */
     cursor: pointer !important;
 }
 
-/* الأيام غير القابلة للحجز: حدود رمادية */
+/* Icke bokningsbara dagar: grå kant */
 .calendar-tile.monday-closed,
 .calendar-tile.weekend-closed,
 .calendar-tile.closed-day {
     border: 2px solid #cbd5e0 !important;
 }
 
-/* Hover اعرض الحد قليلاً لليوم المتاح */
+/* Hover: visa kanten lite mer för ledig dag */
 .spa-calendar-component .react-calendar__tile.calendar-tile.open-day:hover {
     border-color: #059669 !important;
     border-width: 3px !important;
@@ -193,7 +193,7 @@
     font-weight: 700 !important;
     border-color: var(--success-color) !important;
     border-width: 3px !important;
-    /* يبقى الحد العريض لليوم المحدد */
+    /* Bred kant stannar för vald dag */
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3) !important;
 }
 

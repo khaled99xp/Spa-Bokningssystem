@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { createBooking, saveBooking } from '../services/bookingService';
+import { createBooking, saveBooking, getBookingDateAt } from '../services/bookingService';
 import { formatDateLocal } from '../utils/dateUtils';
 import { spaPackages } from '../data/spaData';
 import { formatPriceWithMoms, calculateMomsAmount } from '../utils/priceUtils';
 import Notification from './Notification';
+import { sv } from '../i18n/sv';
 import Icon from './Icon';
 import './BookingForm.css';
 
@@ -76,45 +77,45 @@ const BookingForm: React.FC<BookingFormProps> = ({
         const cvvRegex = /^\d{3,4}$/;
 
         if (!formData.name.trim()) {
-            showNotification('Vänligen ange ditt namn', 'error');
+            showNotification(sv.errors.namnKrav, 'error');
             return false;
         }
 
         if (!emailRegex.test(formData.email)) {
-            showNotification('Vänligen ange en giltig e-postadress', 'error');
+            showNotification(sv.errors.epostOgiltig, 'error');
             return false;
         }
 
         if (!phoneRegex.test(formData.phone)) {
-            showNotification('Vänligen ange ett giltigt telefonnummer', 'error');
+            showNotification(sv.errors.telefonOgiltig, 'error');
             return false;
         }
 
         if (paymentMethod === 'onsite') {
             if (!personalNumberRegex.test(formData.personalNumber)) {
-                showNotification('Vänligen ange ett giltigt personnummer (10-12 siffror)', 'error');
+                showNotification(sv.errors.personnummerOgiltigt, 'error');
                 return false;
             }
         }
 
         if (paymentMethod === 'creditcard') {
             if (!cardNumberRegex.test(formData.cardNumber)) {
-                showNotification('Vänligen ange ett giltigt kortnummer (16 siffror)', 'error');
+                showNotification(sv.errors.kortnummerOgiltigt, 'error');
                 return false;
             }
 
             if (!formData.cardHolder.trim()) {
-                showNotification('Vänligen ange kortinnehavarens namn', 'error');
+                showNotification(sv.errors.kortinnehavareKrav, 'error');
                 return false;
             }
 
             if (!formData.expiryDate) {
-                showNotification('Vänligen ange utgångsdatum', 'error');
+                showNotification(sv.errors.utgångsdatumKrav, 'error');
                 return false;
             }
 
             if (!cvvRegex.test(formData.cvv)) {
-                showNotification('Vänligen ange ett giltigt CVV (3-4 siffror)', 'error');
+                showNotification(sv.errors.cvvOgiltigt, 'error');
                 return false;
             }
         }
@@ -144,8 +145,16 @@ const BookingForm: React.FC<BookingFormProps> = ({
             return;
         }
 
+        // Förhindra bokning om tidsluckan redan har börjat (förbi)
+        const dateStr = formatDateLocal(selectedDate);
+        const slotStart = getBookingDateAt(dateStr, selectedTimeSlot!, 'start');
+        if (new Date() >= slotStart) {
+            showNotification(sv.errors.tidFörbi, 'error');
+            return;
+        }
+
         const booking = createBooking({
-            date: formatDateLocal(selectedDate),
+            date: dateStr,
             timeSlot: selectedTimeSlot!,
             packageType: selectedPackage!,
             customerName: formData.name,
@@ -163,7 +172,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                 onBookingComplete();
             }, 2000);
         } else {
-            showNotification('Tiden är redan bokad. Välj en annan tid eller paket.', 'error');
+            showNotification(sv.errors.redanBokad, 'error');
         }
     };
 
@@ -187,15 +196,15 @@ const BookingForm: React.FC<BookingFormProps> = ({
                 <div className="main-content">
                     <div className="booking-form">
                         <div className="form-header">
-                            <h2>Slutför din bokning</h2>
-                            <p>Fyll i dina uppgifter för att bekräfta bokningen</p>
+                            <h2>{sv.form.slutför}</h2>
+                            <p>{sv.form.fyllUppgifter}</p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="customer-form">
                             <div className="form-section">
-                                <h3>Kontaktuppgifter</h3>
+                                <h3>{sv.form.kontaktuppgifter}</h3>
                                 <div className="form-group">
-                                    <label htmlFor="name">Namn *</label>
+                                    <label htmlFor="name">{sv.form.namn}</label>
                                     <input
                                         type="text"
                                         id="name"
@@ -208,7 +217,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                 </div>
 
                                 <div className="form-group">
-                                    <label htmlFor="email">E-post *</label>
+                                    <label htmlFor="email">{sv.form.epost}</label>
                                     <input
                                         type="email"
                                         id="email"
@@ -221,7 +230,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                 </div>
 
                                 <div className="form-group">
-                                    <label htmlFor="phone">Telefon *</label>
+                                    <label htmlFor="phone">{sv.form.telefon}</label>
                                     <input
                                         type="tel"
                                         id="phone"
@@ -235,7 +244,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                             </div>
 
                             <div className="form-section">
-                                <h3>Betalningsmetod</h3>
+                                <h3>{sv.form.betalningsmetod}</h3>
                                 <div className="payment-methods">
                                     <div className="payment-option">
                                         <input
@@ -248,7 +257,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                         />
                                         <div className="payment-option-content">
                                             <Icon name="cash" size={24} className="payment-icon" />
-                                            <label htmlFor="onsite">Betalning på plats</label>
+                                            <label htmlFor="onsite">{sv.form.betalningPlats}</label>
                                         </div>
                                     </div>
                                     <div className="payment-option">
@@ -262,14 +271,14 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                         />
                                         <div className="payment-option-content">
                                             <Icon name="credit-card" size={24} className="payment-icon" />
-                                            <label htmlFor="creditcard">Kreditkort</label>
+                                            <label htmlFor="creditcard">{sv.form.kreditkort}</label>
                                         </div>
                                     </div>
                                 </div>
 
                                 {paymentMethod === 'onsite' && (
                                     <div className="form-group">
-                                        <label htmlFor="personalNumber">Personnummer *</label>
+                                        <label htmlFor="personalNumber">{sv.form.personnummer}</label>
                                         <input
                                             type="text"
                                             id="personalNumber"
@@ -285,7 +294,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                 {paymentMethod === 'creditcard' && (
                                     <div className="credit-card-fields">
                                         <div className="form-group">
-                                            <label htmlFor="cardNumber">Kortnummer *</label>
+                                            <label htmlFor="cardNumber">{sv.form.kortnummer}</label>
                                             <input
                                                 type="text"
                                                 id="cardNumber"
@@ -298,7 +307,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="cardHolder">Kortinnehavare *</label>
+                                            <label htmlFor="cardHolder">{sv.form.kortinnehavare}</label>
                                             <input
                                                 type="text"
                                                 id="cardHolder"
@@ -311,7 +320,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                         </div>
                                         <div className="card-details">
                                             <div className="form-group">
-                                                <label htmlFor="expiryDate">Utgångsdatum *</label>
+                                                <label htmlFor="expiryDate">{sv.form.utgångsdatum}</label>
                                                 <input
                                                     type="text"
                                                     id="expiryDate"
@@ -324,7 +333,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                                 />
                                             </div>
                                             <div className="form-group">
-                                                <label htmlFor="cvv">CVV *</label>
+                                                <label htmlFor="cvv">{sv.form.cvv}</label>
                                                 <input
                                                     type="text"
                                                     id="cvv"
@@ -342,12 +351,8 @@ const BookingForm: React.FC<BookingFormProps> = ({
                             </div>
 
                             <div className="form-actions">
-                                <button type="button" onClick={handleCancel} className="btn btn-secondary">
-                                    Avbryt
-                                </button>
-                                <button type="submit" className="btn btn-primary">
-                                    Bekräfta bokning
-                                </button>
+                                <button type="button" onClick={handleCancel} className="btn btn-secondary">Avbryt</button>
+                                <button type="submit" className="btn btn-primary">{sv.form.bekräfta}</button>
                             </div>
                         </form>
                     </div>
@@ -358,27 +363,27 @@ const BookingForm: React.FC<BookingFormProps> = ({
                         <h3>Bokningsdetaljer</h3>
                         <div className="summary-details">
                             <div className="summary-item">
-                                <span className="label">Datum:</span>
+                                <span className="label">{sv.form.datum}</span>
                                 <span className="value">{selectedDate.toLocaleDateString('sv-SE')}</span>
                             </div>
                             <div className="summary-item">
-                                <span className="label">Tid:</span>
+                                <span className="label">{sv.form.tid}</span>
                                 <span className="value">{getTimeSlotLabel(selectedTimeSlot)}</span>
                             </div>
                             <div className="summary-item">
-                                <span className="label">Paket:</span>
+                                <span className="label">{sv.form.paket}</span>
                                 <span className="value">{packageInfo?.name}</span>
                             </div>
                             <div className="summary-item">
-                                <span className="label">Moms (25%):</span>
+                                <span className="label">{sv.form.moms}</span>
                                 <span className="value">{formatPriceWithMoms(calculateMomsAmount(packageInfo?.price || 0))}</span>
                             </div>
                             <div className="summary-item">
-                                <span className="label">Pris (inkl. moms):</span>
+                                <span className="label">{sv.form.prisInklMoms}</span>
                                 <span className="value">{formatPriceWithMoms(packageInfo?.price || 0)}</span>
                             </div>
                             <div className="summary-item">
-                                <span className="label">Betalningsmetod:</span>
+                                <span className="label">{sv.form.betalningsmetod}:</span>
                                 <span className="value">
                                     {paymentMethod === 'onsite' ? 'Betalning på plats' : 'Kreditkort'}
                                 </span>
