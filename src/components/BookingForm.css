@@ -14,7 +14,7 @@
 .booking-form-page .main-layout {
   display: flex;
   flex-direction: column;
-  \tgap: 16px;
+  gap: 16px;
   width: 100%;
   max-width: 980px;
   margin: 0 auto;

@@ -25,4 +25,6 @@ export const TIME_SLOT_LABELS: Record<'FM' | 'EM' | 'kväll', string> = {
 export const STORAGE_KEYS = {
   BOOKINGS: 'spa_bookings',
   CURRENT_VIEW: 'currentView',
+  DRAFT_SELECTION: 'draft_selection',
+  DRAFT_FORM: 'draft_form',
 } as const;

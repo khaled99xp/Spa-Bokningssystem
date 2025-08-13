@@ -5,12 +5,14 @@ Ett modernt och professionellt bokningssystem för spa-behandlingar, utvecklat m
 ## 🚀 Funktioner
 
 ### 🎬 Landing Page
+
 - **Video-bakgrund** med spa.mp4 för en immersiv upplevelse
 - **Transparent navbar** som blir mer synlig vid scrollning
 - **Datumväljare** med förvalt dag (dagens datum)
 - **Modern design** med glassmorfism-effekter
 
 ### 📅 Kalenderfunktioner
+
 - **Interaktiv kalender** med visuell representation av tillgängliga dagar
 - **Automatisk helgdagshantering** via Svenska Dagar API
 - **Måndagar stängda** - automatiskt markerade som otillgängliga
@@ -18,6 +20,7 @@ Ett modernt och professionellt bokningssystem för spa-behandlingar, utvecklat m
 - **Sidebar-layout** med bokningsdetaljer
 
 ### 🕐 Tidsbokning
+
 - **Tre tidsperioder per dag:**
   - Förmiddag (09:00-12:00)
   - Eftermiddag (13:00-16:00)
@@ -27,21 +30,30 @@ Ett modernt och professionellt bokningssystem för spa-behandlingar, utvecklat m
   - Kall spa-paket (90 min, 699 kr inkl. moms)
 
 ### 💳 Betalningssystem
+
 - **Två betalningsmetoder:**
-  - Betalning på plats (kräver personnummer)
-  - Kreditkort (kortnummer, kortinnehavare, utgångsdatum, CVV)
+  - Betalning på plats (kräver personnummer) → Status: Väntar på betalning
+  - Kreditkort (kortnummer, kortinnehavare, utgångsdatum, CVV) → Status: Betald
+- **Visning i UI:** Betalsätt och Status visas inne i detaljer (Status direkt under Betalsätt)
 - **Moms-hantering** (25% moms inkluderad i priset)
 - **Validering** av alla betalningsuppgifter
 
 ### 📋 Bokningshantering
+
 - **Steg-för-steg bokningsprocess**
 - **Avancerad validering** av kunduppgifter
 - **Bokningsöversikt** med moms-beräkningar
-- **Avbokningsfunktion** (48 timmar innan bokning)
+- **Bokningsnummer** (t.ex. SPA-250813-AB12) visas i detaljer och på fakturan
+- **QR-kod** genereras och visas i detalj och på fakturan
+- **Avbokningsfunktion** (endast om > 48h kvar, annars döljs knappen)
 - **Anpassade notifikationer** istället för browser-alerts
 
 ### 💾 Datapersistens
+
 - **LocalStorage** för att spara bokningar lokalt
+- **Utkast** sparas automatiskt:
+  - `draft_selection` (datum, tidslucka, paket)
+  - `draft_form` (kund- och betalningsfält + metod)
 - **Ingen backend krävs** - allt fungerar i webbläsaren
 - **Automatisk synkronisering** mellan sessioner
 
@@ -57,22 +69,26 @@ Ett modernt och professionellt bokningssystem för spa-behandlingar, utvecklat m
 ## 📦 Installation
 
 1. **Klona projektet:**
+
 ```bash
 git clone [repository-url]
 cd spa-booking-app
 ```
 
 2. **Installera beroenden:**
+
 ```bash
 npm install
 ```
 
 3. **Starta utvecklingsservern:**
+
 ```bash
 npm start
 ```
 
 4. **Öppna webbläsaren:**
+
 ```
 http://localhost:3000
 ```
@@ -81,55 +97,84 @@ http://localhost:3000
 
 ```
 src/
-├── components/          # React-komponenter
-│   ├── LandingPage.tsx      # Landing page med video-bakgrund
-│   ├── SpaCalendar.tsx      # Huvudkalender
-│   ├── TimeSlotSelector.tsx # Tids- och paketval
-│   ├── BookingForm.tsx      # Bokningsformulär med betalning
-│   ├── BookingList.tsx      # Lista över bokningar
-│   ├── Notification.tsx     # Anpassade notifikationer
-│   ├── Icon.tsx            # SVG-ikonkomponent
-│   └── *.css               # Komponent-specifika stilar
-├── services/           # API-tjänster
-│   ├── holidayService.ts    # Svenska helgdagar API
-│   └── bookingService.ts    # Bokningshantering
-├── data/              # Statisk data
-│   └── spaData.ts          # Spa-paket och tider
-├── types/             # TypeScript-definitioner
-│   └── index.ts            # Interface-definitioner
-├── utils/             # Hjälpfunktioner
-│   └── priceUtils.ts       # Pris- och moms-beräkningar
-├── assets/            # Statiska resurser
-│   ├── spa.mp4             # Video-bakgrund
-│   └── icons/              # SVG-ikoner
-├── App.tsx            # Huvudkomponent
-├── App.css            # Huvudstilar
-└── index.tsx          # Applikationsstartpunkt
+├── components/                # Delbara komponenter
+│   ├── BookingForm.tsx        # Bokningsformulär
+│   ├── BookingForm.css        # Stilar för bokningsformulär
+│   ├── BookingList.tsx        # Lista över bokningar
+│   ├── BookingList.module.css # Modul-stilar för bokningslista
+│   ├── Notification.tsx       # Notifikationer
+│   ├── Notification.module.css# Modul-stilar för notifikationer
+│   ├── SpaCalendar.tsx        # Kalenderkomponent
+│   ├── SpaCalendar.css        # Stilar för kalender
+│   ├── TimeSlotSelector.tsx   # Tids- och paketval
+│   ├── TimeSlotSelector.css   # Stilar för tids-/paketval
+│   └── Icon.tsx               # SVG-ikonkomponent
+├── pages/                     # Sidkomponenter (routing via vy-state)
+│   ├── LandingPage.tsx
+│   ├── BookingSelectionPage.tsx
+│   ├── BookingFormPage.tsx
+│   └── BookingsListPage.tsx
+├── services/                  # Affärslogik och dataåtkomst
+│   ├── bookingService.ts
+│   ├── bookingService.test.ts
+│   └── holidayService.ts
+├── constants/                 # Konstanter (t.ex. STORAGE_KEYS)
+│   └── index.ts
+├── data/                      # Statisk data
+│   └── spaData.ts
+├── hooks/                     # Custom hooks
+│   └── useHolidays.ts
+├── i18n/                      # Texter (svenska)
+│   └── sv.ts
+├── styles/                    # Globala stilar och variabler
+│   ├── variables.css
+│   ├── base.css
+│   └── utilities.css
+├── utils/                     # Hjälpfunktioner
+│   ├── clientId.ts
+│   ├── dateUtils.ts
+│   └── priceUtils.ts
+├── types/                     # TypeScript-typer
+│   └── index.ts
+├── App.tsx                    # Huvudkomponent
+├── App.css                    # Globala app-stilar
+├── index.tsx                  # Entrypoint
+└── index.css                  # Globala CSS-importer
+
+public/
+├── icons/                     # SVG-ikoner
+├── images/                    # Logotyper/bilder
+└── videos/                    # Video-bakgrund (spa.mp4)
 ```
 
 ## 🎯 Användning
 
 ### 1. Landing Page
+
 - **Välj datum** i datumväljaren (förvalt: dagens datum)
 - **Klicka "Boka"** för att gå till bokningssidan
 
 ### 2. Kalender och tidsval
+
 - **Välj datum** från kalendern
 - **Sidebar** visar detaljer för vald dag
 - **"Ändra sökning"** för att välja nytt datum
 
 ### 3. Paketval
+
 - **Välj tidsperiod** (FM, EM, kväll)
 - **Välj spa-paket** (varm eller kall)
 - **Bokningsbox** visas med pris och villkor
 
 ### 4. Bokningsformulär
+
 - **Kontaktuppgifter** (namn, e-post, telefon)
 - **Betalningsmetod** (på plats eller kreditkort)
 - **Betalningsuppgifter** (personnummer eller kortuppgifter)
 - **Moms-beräkning** visas i sidebar
 
 ### 5. Bekräftelse
+
 - **Granska bokningsöversikten**
 - **Klicka "Bekräfta bokning"**
 - **Anpassad notifikation** bekräftar bokningen
@@ -137,21 +182,25 @@ src/
 ## 🔧 Utveckling
 
 ### Starta utvecklingsläge
+
 ```bash
 npm start
 ```
 
 ### Bygg för produktion
+
 ```bash
 npm run build
 ```
 
 ### Kör tester
+
 ```bash
 npm test
 ```
 
 ### Lint-kontroll
+
 ```bash
 npm run lint
 ```
@@ -159,14 +208,16 @@ npm run lint
 ## 📱 Responsive Design
 
 Applikationen är fullt responsiv och fungerar på:
-- **Desktop** - Full funktionalitet med sidebar-layout
+
+- **Desktop** - Full funktionalitet med sidebar-layout och 3-kolumners rutnät för bokningskort
 - **Tablet** - Optimerad layout för touch
 - **Mobile** - Stackad layout med touch-vänlig design
 
 ## 🌐 API-integration
 
 ### Svenska helgdagar
-- **API**: https://sholiday.faboul.se/dagar/v2.1
+
+- **API**: https://api.dryg.net/dagar/v2.1
 - **Automatisk hämtning** av helgdagar för aktuellt år
 - **Caching** för bättre prestanda
 - **Felhantering** för API-fel
@@ -174,20 +225,24 @@ Applikationen är fullt responsiv och fungerar på:
 ## 💾 Datastruktur
 
 ### Bokningsdata
+
 ```typescript
 interface Booking {
   id: string;
+  bookingNumber: string;
   date: string;
   timeSlot: 'FM' | 'EM' | 'kväll';
   packageType: 'varm' | 'kall';
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  paymentMethod: 'onsite' | 'creditcard';
   createdAt: string;
 }
 ```
 
 ### Spa-paket
+
 ```typescript
 interface SpaPackage {
   type: 'varm' | 'kall';
@@ -198,6 +253,7 @@ interface SpaPackage {
 ```
 
 ### Tidsperioder
+
 ```typescript
 interface TimeSlot {
   id: 'FM' | 'EM' | 'kväll';
@@ -210,6 +266,7 @@ interface TimeSlot {
 ## 🎨 Design-system
 
 ### Färger
+
 - **Primär**: #192A51 (mörkblå) - Professionell och elegant
 - **Sekundär**: #10b981 (grön) - Framgång och natur
 - **Accent**: #f59e0b (orange) - Varningar och highlights
@@ -217,11 +274,13 @@ interface TimeSlot {
 - **Bakgrund**: #f8fafc (ljusgrå) - Ren och modern
 
 ### Typografi
+
 - **Rubriker**: Inter, sans-serif, fet
 - **Brödtext**: Inter, sans-serif, normal
 - **Knappar**: Inter, sans-serif, medium, uppercase
 
 ### Effekter
+
 - **Glassmorfism**: backdrop-filter: blur()
 - **Skuggor**: Subtila skuggor för djup
 - **Transitioner**: Smooth övergångar (0.3s ease)
@@ -230,11 +289,13 @@ interface TimeSlot {
 ## 💰 Pris- och moms-system
 
 ### Moms-beräkning
+
 - **25% moms** inkluderad i alla priser
 - **Automatisk beräkning** av moms-belopp
 - **Tydlig visning** av pris med och utan moms
 
 ### Prisstruktur
+
 - **Varm spa-paket**: 899 kr (inkl. moms)
 - **Kall spa-paket**: 699 kr (inkl. moms)
 - **Moms-belopp**: Visas separat i bokningsöversikt
@@ -242,6 +303,7 @@ interface TimeSlot {
 ## 🔒 Säkerhet och validering
 
 ### Client-side validering
+
 - **E-post**: Regex-validering
 - **Telefon**: Svenskt format
 - **Personnummer**: 10-12 siffror
@@ -249,6 +311,7 @@ interface TimeSlot {
 - **Utgångsdatum**: MM/ÅÅ format
 
 ### Dataskydd
+
 - **Ingen känslig data** skickas till externa servrar
 - **LocalStorage** för lokal datalagring
 - **Input-sanitering** för att förhindra XSS
@@ -276,6 +339,7 @@ interface TimeSlot {
 ## 📈 Framtida utveckling
 
 ### Planerade funktioner
+
 - [ ] Användarautentisering
 - [ ] Stripe/PayPal-integration
 - [ ] E-postnotifieringar
@@ -284,6 +348,7 @@ interface TimeSlot {
 - [ ] Loyalty-program
 
 ### Tekniska förbättringar
+
 - [ ] Backend-integration
 - [ ] Databas-implementering
 - [ ] Real-time updates

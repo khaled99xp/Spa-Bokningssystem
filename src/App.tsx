@@ -34,9 +34,47 @@ const App: React.FC = () => {
       return 'landing';
     }
   });
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState<'FM' | 'EM' | 'kväll' | null>(null);
-  const [selectedPackage, setSelectedPackage] = useState<'varm' | 'kall' | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date>(() => {
+    try {
+      const draft = localStorage.getItem(STORAGE_KEYS.DRAFT_SELECTION);
+      if (draft) {
+        const parsed = JSON.parse(draft);
+        if (parsed?.date) {
+          const d = new Date(parsed.date);
+          if (!isNaN(d.getTime())) return d;
+        }
+      }
+    } catch {}
+    return new Date();
+  });
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<'FM' | 'EM' | 'kväll' | null>(() => {
+    try {
+      const draft = localStorage.getItem(STORAGE_KEYS.DRAFT_SELECTION);
+      if (draft) {
+        const parsed = JSON.parse(draft);
+        if (
+          parsed?.timeSlot === 'FM' ||
+          parsed?.timeSlot === 'EM' ||
+          parsed?.timeSlot === 'kväll'
+        ) {
+          return parsed.timeSlot;
+        }
+      }
+    } catch {}
+    return null;
+  });
+  const [selectedPackage, setSelectedPackage] = useState<'varm' | 'kall' | null>(() => {
+    try {
+      const draft = localStorage.getItem(STORAGE_KEYS.DRAFT_SELECTION);
+      if (draft) {
+        const parsed = JSON.parse(draft);
+        if (parsed?.packageType === 'varm' || parsed?.packageType === 'kall') {
+          return parsed.packageType;
+        }
+      }
+    } catch {}
+    return null;
+  });
   const [holidays, setHolidays] = useState<SwedishHoliday[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -73,18 +111,32 @@ const App: React.FC = () => {
   ) => {
     setSelectedTimeSlot(timeSlot);
     setSelectedPackage(packageType);
+    try {
+      const payload = {
+        date: selectedDate ? selectedDate.toISOString() : null,
+        timeSlot,
+        packageType,
+      };
+      localStorage.setItem(STORAGE_KEYS.DRAFT_SELECTION, JSON.stringify(payload));
+    } catch {}
   };
 
   const handleBookingComplete = () => {
     setCurrentView('bookings');
     setSelectedTimeSlot(null);
     setSelectedPackage(null);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.DRAFT_SELECTION);
+    } catch {}
   };
 
   const handleCancelBooking = () => {
     setSelectedTimeSlot(null);
     setSelectedPackage(null);
     setCurrentView('landing');
+    try {
+      localStorage.removeItem(STORAGE_KEYS.DRAFT_SELECTION);
+    } catch {}
   };
 
   // open/close calendar handled inline to avoid unused handlers
@@ -106,6 +158,19 @@ const App: React.FC = () => {
       setCurrentMonth(currentMonth + 1);
     }
   };
+
+  // Persist date change to draft selection
+  useEffect(() => {
+    try {
+      const draftRaw = localStorage.getItem(STORAGE_KEYS.DRAFT_SELECTION);
+      const prev = draftRaw ? JSON.parse(draftRaw) : {};
+      const payload = {
+        ...prev,
+        date: selectedDate ? selectedDate.toISOString() : null,
+      };
+      localStorage.setItem(STORAGE_KEYS.DRAFT_SELECTION, JSON.stringify(payload));
+    } catch {}
+  }, [selectedDate]);
 
   // Reload holidays when the year changes (ensures proper holiday coloring across years)
   useEffect(() => {
@@ -246,17 +311,20 @@ const App: React.FC = () => {
       case 'booking-selection':
         return renderBookingSelectionPage();
       case 'booking':
+        if (!selectedTimeSlot || !selectedPackage) {
+          return renderBookingSelectionPage();
+        }
         return (
           <BookingFormPage
             selectedDate={selectedDate}
-            selectedTimeSlot={selectedTimeSlot!}
-            selectedPackage={selectedPackage!}
+            selectedTimeSlot={selectedTimeSlot}
+            selectedPackage={selectedPackage}
             onBookingComplete={handleBookingComplete}
             onCancel={handleCancelBooking}
           />
         );
       case 'bookings':
-        return <BookingsListPage />;
+        return <BookingsListPage onStartBooking={() => setCurrentView('booking-selection')} />;
       default:
         return renderLandingPage();
     }
@@ -328,12 +396,9 @@ const App: React.FC = () => {
             <p>Öppet alla dagar förutom måndagar och svenska helgdagar</p>
           </div>
           <div className="footer-right">
+            <p>Din oas för avkoppling och välbefinnande</p>
             <p>
-              <Icon name="spa-leaf" size={16} className="footer-icon" />
-              Din oas för avkoppling och välbefinnande
-            </p>
-            <p>
-              <Icon name="phone" size={16} className="footer-icon" />
+              <Icon name="mail" size={16} className="footer-icon" />
               Kontakta oss: info@spahaven.se
             </p>
           </div>

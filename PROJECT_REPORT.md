@@ -5,6 +5,7 @@
 Spa Bokningssystem är ett modernt och professionellt bokningssystem för spa-behandlingar, utvecklat med React och TypeScript. Systemet erbjuder en elegant användarupplevelse med video-bakgrund, responsiv design och avancerad bokningshantering.
 
 ### 🎯 Projektmål
+
 - Skapa ett användarvänligt bokningssystem för spa
 - Implementera automatisk hantering av svenska helgdagar
 - Erbjuda flexibel tidsbokning med olika paket
@@ -14,6 +15,7 @@ Spa Bokningssystem är ett modernt och professionellt bokningssystem för spa-be
 ## 🚀 Implementerade Funktioner
 
 ### 🎬 Landing Page
+
 - **Video-bakgrund** med spa.mp4 för immersiv upplevelse
 - **Transparent navbar** som blir mer synlig vid scrollning
 - **Datumväljare** med förvalt dag (dagens datum)
@@ -21,13 +23,15 @@ Spa Bokningssystem är ett modernt och professionellt bokningssystem för spa-be
 - **Responsiv layout** för alla enheter
 
 ### 📅 Kalender och Bokning
+
 - **Interaktiv kalender** med visuell representation
-- **Automatisk helgdagshantering** via Svenska Dagar API
+- **Automatisk helgdagshantering** via Svenska helgdagar API
 - **Måndagar stängda** - automatiskt markerade
 - **Färgkodning**: Grön (öppen), Röd (stängd), Grå (fullbokad)
 - **Sidebar-layout** med bokningsdetaljer
 
 ### 🕐 Tidsbokning
+
 - **Tre tidsperioder per dag:**
   - Förmiddag (09:00-12:00)
   - Eftermiddag (13:00-16:00)
@@ -37,22 +41,28 @@ Spa Bokningssystem är ett modernt och professionellt bokningssystem för spa-be
   - Kall spa-paket (90 min, 699 kr inkl. moms)
 
 ### 💳 Betalningssystem
+
 - **Två betalningsmetoder:**
-  - Betalning på plats (kräver personnummer)
-  - Kreditkort (kortnummer, kortinnehavare, utgångsdatum, CVV)
+  - Betalning på plats (kräver personnummer) → Status: Väntar på betalning
+  - Kreditkort (kortnummer, kortinnehavare, utgångsdatum, CVV) → Status: Betald
+- **Status/Betalsätt** visas i detaljer (Status under Betalsätt)
 - **Moms-hantering** (25% moms inkluderad)
 - **Avancerad validering** av alla betalningsuppgifter
 
 ### 📋 Bokningshantering
+
 - **Steg-för-steg bokningsprocess**
 - **Avancerad validering** av kunduppgifter
 - **Bokningsöversikt** med moms-beräkningar
-- **Avbokningsfunktion** (48 timmar innan bokning)
+- **Bokningsnummer** (t.ex. SPA-250813-AB12) i detaljer och på fakturan
+- **QR-kod** i detaljer och på fakturan
+- **Avbokningsfunktion** (endast om > 48h kvar; annars döljs knappen)
 - **Anpassade notifikationer** istället för browser-alerts
 
 ## 🛠️ Teknisk Implementation
 
 ### Frontend-arkitektur
+
 - **React 18** med funktionella komponenter och hooks
 - **TypeScript** för typesäker utveckling
 - **CSS3** med modern styling (flexbox, grid, glassmorfism)
@@ -60,6 +70,7 @@ Spa Bokningssystem är ett modernt och professionellt bokningssystem för spa-be
 - **SVG Icons** för skalabara ikoner
 
 ### Komponentstruktur
+
 ```
 src/
 ├── components/
@@ -80,25 +91,30 @@ src/
 ```
 
 ### API-integration
-- **Svenska Dagar API**: https://sholiday.faboul.se/dagar/v2.1
+
+- **Svenska helgdagar API**: https://api.dryg.net/dagar/v2.1
 - **Automatisk hämtning** av helgdagar för aktuellt år
 - **Caching** för bättre prestanda
 - **Felhantering** för API-fel
 
 ### Datapersistens
+
 - **LocalStorage** för lokal datalagring
+- **Utkast**: `draft_selection` och `draft_form` sparas och återställs automatiskt
 - **Ingen backend krävs** - allt fungerar i webbläsaren
 - **Automatisk synkronisering** mellan sessioner
 
 ## 🎨 Design och UX
 
 ### Design-system
+
 - **Färger**: Professionell palett med mörkblå (#192A51) som primärfärg
 - **Typografi**: Inter font för modern och läsbar text
 - **Effekter**: Glassmorfism, subtila skuggor, smooth övergångar
 - **Responsiv design**: Fungerar på desktop, tablet och mobile
 
 ### Användarupplevelse
+
 - **Intuitiv navigation** med tydliga steg
 - **Visuell feedback** för alla interaktioner
 - **Anpassade notifikationer** för bekräftelser och fel
@@ -107,11 +123,13 @@ src/
 ## 💰 Pris- och moms-system
 
 ### Moms-beräkning
+
 - **25% moms** inkluderad i alla priser
 - **Automatisk beräkning** av moms-belopp
 - **Tydlig visning** av pris med och utan moms
 
 ### Prisstruktur
+
 - **Varm spa-paket**: 899 kr (inkl. moms)
 - **Kall spa-paket**: 699 kr (inkl. moms)
 - **Moms-belopp**: Visas separat i bokningsöversikt
@@ -119,6 +137,7 @@ src/
 ## 🔒 Säkerhet och Validering
 
 ### Client-side validering
+
 - **E-post**: Regex-validering för giltig format
 - **Telefon**: Svenskt format med validering
 - **Personnummer**: 10-12 siffror för svenska personnummer
@@ -126,6 +145,7 @@ src/
 - **Utgångsdatum**: MM/ÅÅ format
 
 ### Dataskydd
+
 - **Ingen känslig data** skickas till externa servrar
 - **LocalStorage** för lokal datalagring
 - **Input-sanitering** för att förhindra XSS
@@ -133,16 +153,19 @@ src/
 ## 📱 Responsiv Design
 
 ### Desktop (1200px+)
+
 - **Full funktionalitet** med sidebar-layout
-- **Två-kolumns layout** för bokningsformulär
+- **Tre kolumner** för bokningskort i listan
 - **Stora knappar** och tydlig typografi
 
 ### Tablet (768px - 1199px)
+
 - **Optimerad layout** för touch-interaktion
 - **Anpassad sidebar** för mindre skärmar
 - **Touch-vänliga element**
 
 ### Mobile (320px - 767px)
+
 - **Stackad layout** för små skärmar
 - **Touch-vänlig design** med större knappar
 - **Optimerad navigation** för mobil
@@ -150,6 +173,7 @@ src/
 ## 🧪 Testning och Kvalitet
 
 ### Testade funktioner
+
 - ✅ Kalender-funktionalitet
 - ✅ Helgdagshantering
 - ✅ Bokningsprocess
@@ -159,6 +183,7 @@ src/
 - ✅ API-integration
 
 ### Prestanda
+
 - **Snabb laddning** med optimerade assets
 - **Efficient rendering** med React
 - **Caching** av API-anrop
@@ -167,6 +192,7 @@ src/
 ## 🐛 Felsökning och Underhåll
 
 ### Vanliga problem och lösningar
+
 1. **Video-bakgrund laddar inte**
    - Kontrollera att spa.mp4 finns i assets/
    - Verifiera webbläsarens video-stöd
@@ -183,6 +209,7 @@ src/
 ## 📈 Framtida Utveckling
 
 ### Planerade funktioner
+
 - [ ] Användarautentisering
 - [ ] Stripe/PayPal-integration
 - [ ] E-postnotifieringar
@@ -191,6 +218,7 @@ src/
 - [ ] Loyalty-program
 
 ### Tekniska förbättringar
+
 - [ ] Backend-integration
 - [ ] Databas-implementering
 - [ ] Real-time updates
@@ -200,12 +228,14 @@ src/
 ## 📊 Projektstatistik
 
 ### Utvecklingstid
+
 - **Total utvecklingstid**: ~2 veckor
 - **Antal komponenter**: 7 huvudkomponenter
 - **Antal filer**: ~25 filer
 - **Kodrader**: ~2000 rader
 
 ### Teknisk stack
+
 - **Frontend**: React 18 + TypeScript
 - **Styling**: CSS3 (Flexbox, Grid, Glassmorfism)
 - **API**: Svenska Dagar API
@@ -213,6 +243,7 @@ src/
 - **Icons**: SVG
 
 ### Prestanda
+
 - **Bundle-storlek**: < 1MB
 - **Laddningstid**: < 3 sekunder
 - **Responsiv design**: 100% kompatibel

@@ -109,10 +109,13 @@ export const isTimeSlotAvailable = (
   return availability.isOpen && availability.timeSlots[timeSlot][packageType];
 };
 
-export const createBooking = (bookingData: Omit<Booking, 'id' | 'createdAt'>): Booking => {
+export const createBooking = (
+  bookingData: Omit<Booking, 'id' | 'createdAt' | 'bookingNumber'>
+): Booking => {
   const booking: Booking = {
     ...bookingData,
     id: generateBookingId(),
+    bookingNumber: generateHumanReadableBookingNumber(),
     createdAt: new Date().toISOString(),
   };
   return booking;
@@ -128,6 +131,19 @@ export const canCancelBooking = (booking: Booking): boolean => {
 
 const generateBookingId = (): string => {
   return 'booking_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+};
+
+const generateHumanReadableBookingNumber = (): string => {
+  const now = new Date();
+  const yyyy = now.getFullYear().toString().slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const rand = Math.random()
+    .toString(36)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 4);
+  return `SPA-${yyyy}${mm}${dd}-${rand}`;
 };
 
 // Helpers to handle time-of-day for each time slot

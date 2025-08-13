@@ -14,12 +14,14 @@ export interface TimeSlot {
 
 export interface Booking {
   id: string;
+  bookingNumber: string;
   date: string;
   timeSlot: 'FM' | 'EM' | 'kväll';
   packageType: 'varm' | 'kall';
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  paymentMethod: 'onsite' | 'creditcard';
   createdAt: string;
 }
 
@@ -29,8 +31,8 @@ export interface SwedishHoliday {
   veckodag: string;
   'arbetsfri dag': string;
   'dag före röd dag': string;
-  'klämdag': string;
-  'helgdag': string;
+  klämdag: string;
+  helgdag: string;
 }
 
 export interface DayAvailability {
@@ -53,4 +55,3 @@ export interface DayAvailability {
     };
   };
 }
-
