@@ -3,7 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "description": "Ett modernt och användarvänligt bokningssystem för spa-behandlingar, utvecklat med React och TypeScript",
-  "keywords": ["spa", "booking", "react", "typescript", "calendar", "swedish-holidays"],
+  "keywords": [
+    "spa",
+    "booking",
+    "react",
+    "typescript",
+    "calendar",
+    "swedish-holidays"
+  ],
   "author": "Spa Booking System",
   "license": "MIT",
   "dependencies": {
@@ -28,7 +35,19 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "lint": "eslint --ext .ts,.tsx src",
+    "format": "prettier --write .",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,md,json}": [
+      "prettier --write"
+    ]
   },
   "eslintConfig": {
     "extends": [
@@ -47,5 +66,11 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5",
+    "prettier": "^3.6.2"
   }
 }

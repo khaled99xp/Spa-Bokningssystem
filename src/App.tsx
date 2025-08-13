@@ -1,28 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import TimeSlotSelector from './components/TimeSlotSelector';
-import SpaCalendar from './components/SpaCalendar';
-import LandingPage from './pages/LandingPage';
-import BookingSelectionPage from './pages/BookingSelectionPage';
-import BookingFormPage from './pages/BookingFormPage';
-import BookingsListPage from './pages/BookingsListPage';
+// Component styles are imported globally below; components are lazy-loaded via pages
 import Icon from './components/Icon';
 import { sv } from './i18n/sv';
 import './App.css';
-import { formatDateLocal, parseLocalDateString } from './utils/dateUtils';
+// Ensure critical component styles are loaded globally
+// Reverted to global CSS files (non-modules)
+import { formatDateLocal } from './utils/dateUtils';
+import { STORAGE_KEYS, SWEDISH_MONTHS } from './constants';
+import { SwedishHoliday } from './types';
 import { getDayAvailability } from './services/bookingService';
 import { useHolidays } from './hooks/useHolidays';
-import { SWEDISH_MONTHS } from './constants';
 
+const LandingPage = React.lazy(() => import('./pages/LandingPage'));
+const BookingSelectionPage = React.lazy(() => import('./pages/BookingSelectionPage'));
+const BookingFormPage = React.lazy(() => import('./pages/BookingFormPage'));
+const BookingsListPage = React.lazy(() => import('./pages/BookingsListPage'));
 
 type View = 'landing' | 'booking-selection' | 'booking' | 'bookings';
 
 const App: React.FC = () => {
   // Persist current view across reloads
-  const VIEW_STORAGE_KEY = 'currentView';
+  const VIEW_STORAGE_KEY = STORAGE_KEYS.CURRENT_VIEW;
   const [currentView, setCurrentView] = useState<View>(() => {
     try {
       const stored = localStorage.getItem(VIEW_STORAGE_KEY) as View | null;
-      return stored === 'landing' || stored === 'booking-selection' || stored === 'booking' || stored === 'bookings'
+      return stored === 'landing' ||
+        stored === 'booking-selection' ||
+        stored === 'booking' ||
+        stored === 'bookings'
         ? stored
         : 'landing';
     } catch {
@@ -32,7 +37,7 @@ const App: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<'FM' | 'EM' | 'kväll' | null>(null);
   const [selectedPackage, setSelectedPackage] = useState<'varm' | 'kall' | null>(null);
-  const [holidays, setHolidays] = useState<any[]>([]);
+  const [holidays, setHolidays] = useState<SwedishHoliday[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
@@ -47,8 +52,8 @@ const App: React.FC = () => {
   useEffect(() => {
     try {
       localStorage.setItem(VIEW_STORAGE_KEY, currentView);
-    } catch { }
-  }, [currentView]);
+    } catch {}
+  }, [currentView, VIEW_STORAGE_KEY]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,7 +67,10 @@ const App: React.FC = () => {
 
   // holidays are loaded via useHolidays
 
-  const handleSelectionChange = (timeSlot: 'FM' | 'EM' | 'kväll' | null, packageType: 'varm' | 'kall' | null) => {
+  const handleSelectionChange = (
+    timeSlot: 'FM' | 'EM' | 'kväll' | null,
+    packageType: 'varm' | 'kall' | null
+  ) => {
     setSelectedTimeSlot(timeSlot);
     setSelectedPackage(packageType);
   };
@@ -79,9 +87,7 @@ const App: React.FC = () => {
     setCurrentView('landing');
   };
 
-  const handleChangeDate = () => {
-    setIsCalendarOpen(true);
-  };
+  // open/close calendar handled inline to avoid unused handlers
 
   const handlePreviousMonth = () => {
     if (currentMonth === 0) {
@@ -140,18 +146,17 @@ const App: React.FC = () => {
       const isPast = date < todayAtMidnight;
       const dayOfWeek = date.getDay();
       const isMonday = dayOfWeek === 1; // Monday = 1 in JavaScript
-      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6; // Sunday or Saturday
       const isHoliday = availability?.isHoliday;
 
-      let dayClass = "calendar-day";
-      if (isToday) dayClass += " today";
-      if (isSelected) dayClass += " selected";
-      if (isPast) dayClass += " past";
+      let dayClass = 'calendar-day';
+      if (isToday) dayClass += ' today';
+      if (isSelected) dayClass += ' selected';
+      if (isPast) dayClass += ' past';
       // Om det är en officiell helgdag, ge röd färg prioritet
       if (isHoliday) {
-        dayClass += " holiday";
+        dayClass += ' holiday';
       } else {
-        if (isMonday) dayClass += " monday";
+        if (isMonday) dayClass += ' monday';
       }
 
       // Tooltip content
@@ -200,10 +205,6 @@ const App: React.FC = () => {
     return days;
   };
 
-
-
-
-
   const renderLandingPage = () => (
     <LandingPage
       selectedDate={selectedDate}
@@ -219,8 +220,6 @@ const App: React.FC = () => {
       onGoToBookingSelection={() => setCurrentView('booking-selection')}
     />
   );
-
-
 
   const renderBookingSelectionPage = () => (
     <BookingSelectionPage
@@ -283,7 +282,9 @@ const App: React.FC = () => {
         </>
       )}
 
-      <header className={`app-header ${currentView === 'landing' ? 'transparent' : ''} ${isScrolled ? 'scrolled' : ''}`}>
+      <header
+        className={`app-header ${currentView === 'landing' ? 'transparent' : ''} ${isScrolled ? 'scrolled' : ''}`}
+      >
         <div className="header-content">
           <div className="header-left">
             <button className="logo" onClick={() => setCurrentView('landing')}>
@@ -294,8 +295,7 @@ const App: React.FC = () => {
               />
             </button>
           </div>
-          <div className="header-center">
-          </div>
+          <div className="header-center"></div>
           <nav className="app-nav">
             <button
               className={`nav-btn ${currentView === 'landing' ? 'active' : ''}`}
@@ -314,7 +314,11 @@ const App: React.FC = () => {
       </header>
 
       <main className="app-main">
-        {renderCurrentView()}
+        <React.Suspense
+          fallback={<div style={{ padding: 20, textAlign: 'center' }}>Laddar...</div>}
+        >
+          {renderCurrentView()}
+        </React.Suspense>
       </main>
 
       <footer className={`app-footer ${currentView === 'landing' ? 'landing-footer' : ''}`}>

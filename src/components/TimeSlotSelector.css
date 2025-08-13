@@ -1,605 +1,590 @@
+/* Copied from TimeSlotSelector.css (restored from module) */
 .time-slot-selector {
-    width: 100%;
-    background: transparent;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 0;
-    margin: 0;
+  width: 100%;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
 }
 
 .selector-header {
-    text-align: center;
-    margin-bottom: 20px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .selector-header h3 {
-    color: #2c3e50;
-    font-size: 24px;
-    font-weight: 700;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.5rem;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
 }
 
 .search-summary {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 1.5rem;
-    text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .no-date-selected {
-    text-align: center;
-    padding: 40px;
-    color: #7f8c8d;
-    font-style: italic;
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  font-style: italic;
 }
 
 .spa-closed {
-    text-align: center;
-    padding: 40px;
-    background: #fadbd8;
-    border-radius: 8px;
-    color: #e74c3c;
+  text-align: center;
+  padding: 40px;
+  background: #fadbd8;
+  border-radius: 8px;
+  color: #e74c3c;
 }
 
 .spa-closed h3 {
-    margin-bottom: 10px;
-    font-size: 20px;
+  margin-bottom: 10px;
+  font-size: 20px;
 }
 
 .time-slots-section {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .time-slots-section h4 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 16px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #64748b;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
 }
 
 .time-slots-grid {
-    display: grid;
-    gap: 20px;
+  display: grid;
+  gap: 20px;
 }
 
 .time-slot-group {
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 25px;
-    background: white;
-    box-shadow: var(--shadow-lg);
-    margin-bottom: 25px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 25px;
+  background: white;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 25px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 }
 
 .time-slot-group::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--accent-gradient);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .time-slot-group:hover::before {
-    opacity: 1;
+  opacity: 1;
 }
 
 .time-slot-group:hover {
-    box-shadow: var(--shadow-xl);
-    transform: translateY(-4px);
-    border-color: var(--border-accent);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
 }
 
 .time-slot-group h5 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 18px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .time-slot-icon {
-    opacity: 0.7;
+  opacity: 0.7;
 }
 
 .package-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  align-items: stretch;
 }
 
 .package-container {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* När bokningsdetaljer visas, låt behållaren spänna över två kolumner (båda paketen) */
 .package-options .package-container:has(.booking-details-box) {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
 }
 
 .package-option {
-    position: relative;
-    background: white;
-    border: 2px solid var(--border-color);
-    border-radius: 16px;
-    padding: 18px;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    text-align: left;
-    min-height: 90px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
+  position: relative;
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
 .package-option::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--accent-gradient);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .package-option:hover::before {
-    opacity: 1;
+  opacity: 1;
 }
 
 .package-option:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-xl);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
 }
 
 .package-option.available {
-    border-color: var(--success-color);
-    background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%);
+  border-color: var(--success-color);
+  background: linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%);
 }
 
 .package-option.available:hover {
-    background: linear-gradient(135deg, rgba(67, 233, 123, 0.15) 0%, rgba(56, 249, 215, 0.15) 100%);
-    border-color: var(--success-color);
+  background: linear-gradient(135deg, rgba(67, 233, 123, 0.15) 0%, rgba(56, 249, 215, 0.15) 100%);
+  border-color: var(--success-color);
 }
 
 .package-option.selected {
-    border-color: var(--primary-color);
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
+  border-color: var(--primary-color);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
 }
 
 .package-option.selected::before {
-    opacity: 1;
-    background: var(--primary-gradient);
+  opacity: 1;
+  background: var(--primary-gradient);
 }
 
 .package-option.unavailable {
-    border-color: #bdc3c7;
-    background: #ecf0f1;
-    cursor: not-allowed;
-    opacity: 0.6;
+  border-color: #bdc3c7;
+  background: #ecf0f1;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .package-option.unavailable:hover {
-    transform: none;
-    box-shadow: none;
+  transform: none;
+  box-shadow: none;
 }
 
 .package-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
 
 .package-name {
-    font-weight: 600;
-    color: #2c3e50;
-    font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
 }
 
 .package-price {
-    font-weight: 700;
-    color: #27ae60;
-    font-size: 16px;
+  font-weight: 700;
+  color: #27ae60;
+  font-size: 16px;
 }
 
 .package-details {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: #7f8c8d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #7f8c8d;
 }
 
 .package-duration {
-    background: #ecf0f1;
-    padding: 2px 6px;
-    border-radius: 4px;
+  background: #ecf0f1;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .package-type {
-    text-transform: uppercase;
-    font-weight: 600;
-    color: #3498db;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #3498db;
 }
 
 .unavailable-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(189, 195, 199, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(189, 195, 199, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
 }
 
 .unavailable-overlay span {
-    color: #e74c3c;
-    font-weight: 600;
-    font-size: 14px;
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-/* نص مخصص لحالة منع نفس العميل من الباقة الثانية */
-/* النصوص الخاصة بمنع نفس العميل من الباقة الثانية تم حذفها */
-
-/* Booking Details Box */
 .booking-details-box {
-    height: 90px;
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-accent) 100%);
-    border: 2px solid var(--border-color);
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-    width: 100%;
+  height: 90px;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-accent) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
 }
 
-/* Låt details-content uppta bredd över paket-rutnätet när den visas */
-/* details row below paket grid */
 .time-slot-details {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
-    /* Detaljinnehåll vänster | knapp höger */
-    align-items: center;
-    gap: 16px;
-    margin-top: 12px;
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-accent) 100%);
-    border: 2px solid var(--border-color);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-accent) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-md);
 }
 
-/* På stora skärmar, utöka details-content och låt knappen behålla sin bredd */
 @media (min-width: 1024px) {
-    .time-slot-details {
-        padding: 16px 18px;
-    }
+  .time-slot-details {
+    padding: 16px 18px;
+  }
 }
 
 .booking-details-box::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--success-gradient);
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--success-gradient);
 }
 
 .details-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 14px 10px;
-    /* Mer vertikal padding */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px;
 }
 
 .price-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .price-label {
-    font-size: 11px;
-    color: #64748b;
-    font-weight: 500;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .price-value {
-    font-size: 15px;
-    color: #2c3e50;
-    font-weight: 700;
+  font-size: 15px;
+  color: #2c3e50;
+  font-weight: 700;
 }
 
 .conditions {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .condition-text {
-    font-size: 11px;
-    color: #10b981;
-    font-weight: 500;
+  font-size: 11px;
+  color: #10b981;
+  font-weight: 500;
 }
 
-/* Centrera avbokningstext och gör den röd inne i details-raden */
 .time-slot-details .conditions {
-    justify-content: center;
-    width: 100%;
-    grid-column: 1 / -1;
-    grid-row: 2;
+  justify-content: center;
+  width: 100%;
+  grid-column: 1 / -1;
+  grid-row: 2;
 }
 
 .time-slot-details .condition-text {
-    color: #ef4444;
-    /* Röd */
-    font-weight: 700;
-    text-align: center;
-    font-size: 14px;
+  color: #ef4444;
+  font-weight: 700;
+  text-align: center;
+  font-size: 14px;
 }
 
-/* Placering i details-grid: text i första kolumnen, knapp i andra kolumnen till höger */
 .time-slot-details .details-content {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: start;
-    text-align: left;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  text-align: left;
 }
 
 .time-slot-details .boka-details-btn {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
 }
 
 .boka-details-btn {
-    background: var(--primary-gradient);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 28px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: var(--shadow-lg);
-    min-width: 90px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    letter-spacing: 0.5px;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-lg);
+  min-width: 90px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
 }
 
 .boka-details-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-    transition: left 0.5s;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
 }
 
 .boka-details-btn:hover::before {
-    left: 100%;
+  left: 100%;
 }
 
 .boka-details-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
 }
 
-/* Responsive design */
 @media (min-width: 1024px) {
-    .details-content {
-        padding: 1px 1px;
-    }
+  .details-content {
+    padding: 1px 1px;
+  }
 
-    .price-label {
-        font-size: 10px;
-    }
+  .price-label {
+    font-size: 10px;
+  }
 
-    .price-value {
-        font-size: 14px;
-    }
+  .price-value {
+    font-size: 14px;
+  }
 
-    .condition-text {
-        font-size: 10px;
-    }
+  .condition-text {
+    font-size: 10px;
+  }
 
-    .time-slot-details .condition-text {
-        font-size: 16px;
-    }
+  .time-slot-details .condition-text {
+    font-size: 16px;
+  }
 }
-
-
 
 @media (max-width: 768px) {
-    .time-slot-selector {
-        padding: 0;
-        margin: 0;
-    }
+  .time-slot-selector {
+    padding: 0;
+    margin: 0;
+  }
 
-    .selector-header h3 {
-        font-size: 18px;
-        margin-bottom: 0.3rem;
-    }
+  .selector-header h3 {
+    font-size: 18px;
+    margin-bottom: 0.3rem;
+  }
 
-    .search-summary {
-        font-size: 11px;
-        margin-bottom: 1rem;
-    }
+  .search-summary {
+    font-size: 11px;
+    margin-bottom: 1rem;
+  }
 
-    .time-slots-section h4 {
-        font-size: 13px;
-        margin-bottom: 12px;
-    }
+  .time-slots-section h4 {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
 
-    .time-slot-group {
-        padding: 15px;
-        margin-bottom: 15px;
-        border-radius: 12px;
-    }
+  .time-slot-group {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+  }
 
-    .time-slot-group h5 {
-        font-size: 16px;
-        margin-bottom: 12px;
-    }
+  .time-slot-group h5 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
 
-    .package-options {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
+  .package-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 
-    .package-container {
-        gap: 6px;
-    }
+  .package-container {
+    gap: 6px;
+  }
 
-    .package-option {
-        min-height: 65px;
-        padding: 10px;
-        border-radius: 10px;
-    }
+  .package-option {
+    min-height: 65px;
+    padding: 10px;
+    border-radius: 10px;
+  }
 
-    .package-header {
-        margin-bottom: 6px;
-    }
+  .package-header {
+    margin-bottom: 6px;
+  }
 
-    .package-name {
-        font-size: 12px;
-    }
+  .package-name {
+    font-size: 12px;
+  }
 
-    .package-price {
-        font-size: 13px;
-    }
+  .package-price {
+    font-size: 13px;
+  }
 
-    .package-details {
-        font-size: 11px;
-    }
+  .package-details {
+    font-size: 11px;
+  }
 
-    .booking-details-box {
-        height: 70px;
-        padding: 8px;
-        gap: 8px;
-        border-radius: 6px;
-    }
+  .booking-details-box {
+    height: 70px;
+    padding: 8px;
+    gap: 8px;
+    border-radius: 6px;
+  }
 
-    .price-label {
-        font-size: 11px;
-    }
+  .price-label {
+    font-size: 11px;
+  }
 
-    .price-value {
-        font-size: 13px;
-    }
+  .price-value {
+    font-size: 13px;
+  }
 
-    .condition-text {
-        font-size: 9px;
-    }
+  .condition-text {
+    font-size: 9px;
+  }
 
-    .boka-details-btn {
-        padding: 8px 16px;
-        font-size: 12px;
-        min-width: 60px;
-        height: 32px;
-        border-radius: 5px;
-    }
+  .boka-details-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    min-width: 60px;
+    height: 32px;
+    border-radius: 5px;
+  }
 }
 
 @media (max-width: 480px) {
-    .selector-header h3 {
-        font-size: 16px;
-    }
+  .selector-header h3 {
+    font-size: 16px;
+  }
 
-    .search-summary {
-        font-size: 10px;
-    }
+  .search-summary {
+    font-size: 10px;
+  }
 
-    .time-slots-section h4 {
-        font-size: 12px;
-    }
+  .time-slots-section h4 {
+    font-size: 12px;
+  }
 
-    .time-slot-group {
-        padding: 12px;
-        margin-bottom: 12px;
-    }
+  .time-slot-group {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
 
-    .time-slot-group h5 {
-        font-size: 14px;
-        margin-bottom: 10px;
-    }
+  .time-slot-group h5 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
 
-    .package-option {
-        min-height: 60px;
-        padding: 8px;
-    }
+  .package-option {
+    min-height: 60px;
+    padding: 8px;
+  }
 
-    .package-name {
-        font-size: 11px;
-    }
+  .package-name {
+    font-size: 11px;
+  }
 
-    .package-price {
-        font-size: 12px;
-    }
+  .package-price {
+    font-size: 12px;
+  }
 
-    .package-details {
-        font-size: 10px;
-    }
+  .package-details {
+    font-size: 10px;
+  }
 
-    .booking-details-box {
-        height: 65px;
-        padding: 6px;
-        gap: 6px;
-    }
+  .booking-details-box {
+    height: 65px;
+    padding: 6px;
+    gap: 6px;
+  }
 
-    .price-value {
-        font-size: 12px;
-    }
+  .price-value {
+    font-size: 12px;
+  }
 
-    .condition-text {
-        font-size: 8px;
-    }
+  .condition-text {
+    font-size: 8px;
+  }
 
-    .boka-details-btn {
-        padding: 6px 12px;
-        font-size: 11px;
-        min-width: 50px;
-        height: 28px;
-    }
+  .boka-details-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    min-width: 50px;
+    height: 28px;
+  }
 }
