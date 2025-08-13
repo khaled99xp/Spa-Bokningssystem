@@ -1,38 +1,1286 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #1a202c;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Modern Color Palette */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --accent-color: #4facfe;
+  --success-color: #43e97b;
+  --warning-color: #fa709a;
+  --danger-color: #f56565;
+
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-accent: #f1f5f9;
+
+  --border-color: #e2e8f0;
+  --border-accent: #cbd5e0;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Video Background for Landing Page */
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
   pointer-events: none;
+  z-index: -1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(10px) rotate(-1deg);
   }
 }
 
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+/* Header */
+.app-header {
+  background: white;
+  backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.app-header.scrolled {
+  background: white;
+  backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Transparent header for landing page */
+.app-header.transparent {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+
+
+.app-header.transparent .nav-btn {
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.app-header.transparent .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.app-header.transparent.scrolled {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.app-header.transparent.scrolled .nav-btn {
+  color: white;
+}
+
+.app-header.transparent.scrolled .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+  /* منع تمدد الهيدر أفقياً */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  background: transparent;
+  transform: none;
+}
+
+.logo-image {
+  height: 50px;
+  width: auto;
+  transition: all 0.3s ease;
+}
+
+.header-center {
+  text-align: center;
+  flex: 1;
+  margin: 0 20px;
+}
+
+
+
+.app-nav {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  /* لو زادت الأزرار لا توسّع الصفحة */
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.nav-btn:hover::before {
+  left: 100%;
+}
+
+.nav-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Landing Page */
+.landing-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-hero {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Calendar overlay centered in body */
+.calendar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.calendar-modal {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* تقليل الحشوة داخل التقويم عندما يعرض كمربع منبثق */
+.calendar-modal .calendar-full {
+  padding: 18px;
+}
+
+.calendar-modal .calendar-header h3 {
+  font-size: 16px;
+}
+
+.calendar-modal .month-nav-btn {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.calendar-modal .current-month-year {
+  font-size: 16px;
+}
+
+.calendar-modal .calendar-content .btn {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+.hero-content h1 {
+  color: white;
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.hero-content p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 22px;
+  margin-bottom: 50px;
+  line-height: 1.7;
+  font-weight: 400;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.booking-form {
+  background: white;
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+/* تصغير صندوق booking-form في الصفحة الرئيسية فقط */
+.landing-hero .booking-form {
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 16px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing-hero .booking-form .date-input {
+  padding: 14px 16px;
+  font-size: 15px;
+}
+
+.landing-hero .booking-form .boka-btn {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+
+.booking-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+}
+
+.date-input-group {
+  margin-bottom: 24px;
+}
+
+.date-input-group label {
+  display: block;
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.date-input {
+  width: 100%;
+  padding: 18px 24px;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  color: var(--text-primary);
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-1px);
+}
+
+.date-input:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.boka-btn {
+  width: 100%;
+  padding: 20px 32px;
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+}
+
+.boka-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+.boka-btn:hover::before {
+  left: 100%;
+}
+
+.boka-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+}
+
+/* Booking Selection Page */
+.booking-selection-page {
+  min-height: calc(100vh - 200px);
+  background: var(--bg-secondary);
+  margin: 0;
+  padding: 16px;
+}
+
+/* Calendar Full */
+.calendar-full {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.calendar-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary-gradient);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.calendar-header h3 {
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close-calendar-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-calendar-btn:hover {
+  background: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+.calendar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Ensure calendar rows share the exact same fixed container width across viewports */
+.calendar-content .calendar-weekdays,
+.calendar-content .calendar-grid {
+  width: 100%;
+  max-width: 320px;
+  /* يبقي العرض ثابتًا على الشاشات الكبيرة لتجنّب فروقات التقسيم */
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.calendar-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.month-nav-btn {
+  background: var(--bg-accent);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.month-nav-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.current-month-year {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  column-gap: 8px;
+  row-gap: 0;
+  margin-bottom: 12px;
+  width: 100%;
+  align-items: center;
+  /* توسيط عمودي لعناوين الأيام داخل الشبكة */
+}
+
+.weekday {
+  display: flex;
+  /* توسيط أدق يطابق خلايا الأيام */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  width: 100%;
+}
+
+.calendar-content .date-input-group {
+  width: 100%;
+  max-width: 400px;
+}
+
+.calendar-content .date-input {
+  width: 100%;
+  padding: 20px 24px;
+  font-size: 18px;
+  border-radius: 16px;
+}
+
+.calendar-content .btn {
+  padding: 18px 40px;
+  font-size: 18px;
+  border-radius: 16px;
+  min-width: 200px;
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  column-gap: 8px;
+  row-gap: 8px;
+  margin-bottom: 20px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  user-select: none;
+  position: relative;
+}
+
+.calendar-day:hover:not(.empty):not(.past):not(.monday):not(.holiday) {
+  background: var(--bg-accent);
+  transform: translateY(-2px);
+}
+
+/* Hover أولوية للأيام المتاحة: حد أخضر وأعرض قليلاً */
+.calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday):hover {
+  border-color: #059669;
+  /* أخضر داكن */
+  border-width: 3px;
+}
+
+.calendar-day.today {
+  background: #ffffff;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.calendar-day.selected {
+  background: var(--success-gradient);
+  color: white;
+  font-weight: 800;
+  border-color: var(--success-color);
+  border-width: 3px;
+  /* يبقى الحد العريض لليوم المحدد فقط بعد النقر */
+}
+
+.calendar-day.past {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.calendar-day.monday {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* weekends are open unless official holiday */
+
+.calendar-day.holiday {
+  color: white;
+  cursor: not-allowed;
+  background: #ef4444;
+  /* أحمر فقط للعطل الرسمية */
+}
+
+/* منع أي تأثير hover يغيّر لون خلفية العطل الرسمية */
+.calendar-day.holiday:hover {
+  background: #ef4444;
+  border-color: #cbd5e0;
+  /* احتفاظ بحد الرمادي الخفيف */
+  transform: none;
+}
+
+/* اليوم المتاح في التقويم الجانبي: حد أخضر رفيع وخلفية بيضاء */
+.calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
+  background: #ffffff;
+  border: 2px solid #10b981;
+}
+
+/* رقم اليوم المتاح يكون أخضر */
+.calendar-day:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
+  color: #059669;
+  /* نص أخضر للأيام المتاحة */
+}
+
+/* الأيام غير القابلة للحجز: حدود رمادية رفيعة */
+.calendar-day.monday,
+.calendar-day.weekend,
+.calendar-day.holiday,
+.calendar-day.past {
+  border: 2px solid #cbd5e0;
+  /* رمادي */
+}
+
+/* فقاعة Tooltip */
+.day-tooltip {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.day-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #111827 transparent transparent transparent;
+}
+
+.calendar-day:hover .day-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.day-tooltip.available {
+  background: #065f46;
+}
+
+.day-tooltip.available::after {
+  border-color: #065f46 transparent transparent transparent;
+}
+
+.day-tooltip.closed {
+  background: #6b7280;
+}
+
+.day-tooltip.closed::after {
+  border-color: #6b7280 transparent transparent transparent;
+}
+
+/* تأكيد بقاء الحد العريض بعد النقر على اليوم المحدد */
+.calendar-day.selected {
+  border-width: 3px !important;
+  border-color: var(--success-color) !important;
+}
+
+/* اجعل قاعدة التحديد تتغلب على قاعدة اليوم المتاح إن جاءت بعدها في الكاسكيد */
+.calendar-day.selected:not(.empty):not(.past):not(.monday):not(.weekend):not(.holiday) {
+  border-width: 3px !important;
+  border-color: var(--success-color) !important;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+/* Booking Form Page */
+/* booking-form-page styles are defined in components/BookingForm.css to avoid conflicts */
+
+/* Bookings List Page */
+.bookings-list-page {
+  min-height: calc(100vh - 200px);
+  background: var(--bg-secondary);
+  margin: 0;
+  padding: 20px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  column-gap: 48px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.main-content {
+  background: white;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--success-gradient);
+}
+
+.sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.booking-summary {
+  background: white;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-summary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+}
+
+.booking-summary h3 {
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.date-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.date-item:last-child {
+  border-bottom: none;
+}
+
+.date-label {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.date-value {
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.info-label {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.info-value {
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.change-search-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.change-search-btn:hover {
+  background: #e2e8f0;
+  color: #475569;
+  transform: translateY(-1px);
+}
+
+/* Footer */
+.app-footer {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: auto;
+}
+
+/* Footer for non-landing pages - remove effects */
+.app-footer:not(.landing-footer) {
+  background: #1a202c;
+  backdrop-filter: none;
+  border-top: 1px solid #2d3748;
+}
+
+
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-left,
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-left p,
+.footer-right p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.footer-icon {
+  opacity: 0.8;
+}
+
+/* General Button Styles */
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-accent);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .sidebar {
+    position: static;
+    order: -1;
   }
+}
+
+@media (max-width: 768px) {
+
+  /* على الموبايل نسمح للعرض أن يكون مرنًا قليلاً */
+  .calendar-content .calendar-weekdays,
+  .calendar-content .calendar-grid {
+    max-width: 100%;
+  }
+
+  .header-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    min-height: auto;
+  }
+
+  .header-left {
+    order: 1;
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .header-center {
+    order: 1;
+    margin: 0;
+  }
+
+
+
+  .app-nav {
+    order: 3;
+    width: auto;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    /* جميع الأزرار على نفس المستوى */
+    overflow-x: auto;
+    /* لو زادت الأزرار، يسمح بالتمرير داخل النافبار فقط */
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .app-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+  }
+
+  .nav-btn {
+    flex: none;
+    max-width: none;
+    padding: 12px 16px;
+    font-size: 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .logo {
+    padding: 6px 12px;
+  }
+
+  .logo-image {
+    height: 45px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .booking-form {
+    padding: 25px 15px;
+    border-radius: 16px;
+  }
+
+  /* Landing booking form - smaller on mobile */
+  .landing-hero .booking-form {
+    max-width: 360px;
+    padding: 18px 14px;
+    border-radius: 14px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .landing-hero .booking-form .date-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .landing-hero .booking-form .boka-btn {
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+
+  .date-input-group label {
+    font-size: 14px;
+  }
+
+  .date-input {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .boka-btn {
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .booking-summary {
+    padding: 15px;
+  }
+
+
+
+
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding: 8px;
+  }
+
+  .video-background {
+    filter: brightness(0.6);
+  }
+
+  .video-overlay {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .header-content {
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+
+
+  .nav-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+
+  .logo {
+    padding: 5px 10px;
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .logo-image {
+    height: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+    margin-bottom: 25px;
+  }
+
+  .booking-form {
+    padding: 20px 12px;
+    border-radius: 12px;
+  }
+
+  /* Landing booking form - even smaller on small phones */
+  .landing-hero .booking-form {
+    max-width: 320px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .landing-hero .booking-form .date-input {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .landing-hero .booking-form .boka-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .date-input-group label {
+    font-size: 13px;
+  }
+
+  .date-input {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .boka-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+
+  .main-content,
+  .booking-summary {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+
+
+
 }
