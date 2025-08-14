@@ -180,13 +180,21 @@ src/
 - ✅ Betalningsvalidering
 - ✅ Responsiv design
 - ✅ LocalStorage-persistens
-- ✅ API-integration
+- ✅ API-integration (mockad fetch)
+
+### Test-coverage (filer)
+
+- `src/services/holidayService.test.ts`: API för helgdagar + hjälpfunktioner
+- `src/hooks/useHolidays.test.tsx`: hook-laddning av helgdagar
+- `src/services/bookingService.test.ts` och `src/services/bookingService.more.test.ts`: affärslogik för bokningar
+- `src/utils/dateUtils.test.ts`: datumhjälpare
+- `src/App.test.tsx`: grundläggande rendering och navigationselement
 
 ### Prestanda
 
 - **Snabb laddning** med optimerade assets
 - **Efficient rendering** med React
-- **Caching** av API-anrop
+- **Mockad fetch i tester** för stabila och snabba tester
 - **Minimal bundle-storlek**
 
 ## 🐛 Felsökning och Underhåll

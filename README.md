@@ -199,6 +199,14 @@ npm run build
 npm test
 ```
 
+### Tester (översikt)
+
+- `src/services/holidayService.test.ts`: testar `getSwedishHolidays`, `getSwedishHolidaysForMonth`, samt hjälpfunktioner (`isHoliday`, `isMonday`, `isSpaOpen`) med mockad `fetch`.
+- `src/hooks/useHolidays.test.tsx`: testar hooken `useHolidays` لحالات النجاح والفشل.
+- `src/services/bookingService.test.ts` + `src/services/bookingService.more.test.ts`: تغطية منطق الحجز (منع التكرار، توفر الفترات، قاعدة 48 ساعة، الإثنين/العُطل).
+- `src/utils/dateUtils.test.ts`: يختبر `formatDateLocal` و`parseLocalDateString`.
+- `src/App.test.tsx`: يضمن وجود أزرار التنقل الأساسية.
+
 ### Lint-kontroll
 
 ```bash
@@ -218,9 +226,9 @@ Applikationen är fullt responsiv och fungerar på:
 ### Svenska helgdagar
 
 - **API**: https://api.dryg.net/dagar/v2.1
-- **Automatisk hämtning** av helgdagar för aktuellt år
-- **Caching** för bättre prestanda
+- **Automatisk hämtning** av helgdagar för aktuellt år (och månad vid behov)
 - **Felhantering** för API-fel
+- **Tester** med mockad `fetch` för deterministiska resultat
 
 ## 💾 Datastruktur
 
