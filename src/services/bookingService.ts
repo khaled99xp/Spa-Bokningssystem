@@ -25,6 +25,7 @@ export const saveBooking = (booking: Booking): boolean => {
         b.packageType === booking.packageType
     );
     if (duplicate) {
+      // eslint-disable-next-line no-console
       console.warn('Duplicate booking prevented for same date/timeSlot/packageType', booking);
       return false;
     }

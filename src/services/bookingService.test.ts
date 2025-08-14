@@ -1,4 +1,4 @@
-import { getTimeWindowForTimeSlot, getBookingDateAt, canCancelBooking } from './bookingService';
+import { getTimeWindowForTimeSlot, getBookingDateAt } from './bookingService';
 
 describe('bookingService time slot helpers', () => {
   test('getTimeWindowForTimeSlot returns correct windows', () => {
