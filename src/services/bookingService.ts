@@ -1,6 +1,6 @@
 import { Booking, DayAvailability, SwedishHoliday } from '../types';
 import { STORAGE_KEYS } from '../constants';
-import { parseLocalDateString } from '../utils/dateUtils';
+import { parseLocalDateString, formatDateLocal } from '../utils/dateUtils';
 
 const BOOKINGS_STORAGE_KEY = STORAGE_KEYS.BOOKINGS;
 
@@ -179,4 +179,51 @@ export const getBookingDateAt = (
     0
   );
   return withTime;
+};
+
+// Seed three demo bookings: one past, one within <48h, and one a week ahead
+export const seedDemoBookings = (): void => {
+  try {
+    const now = new Date();
+    const pastDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const soonDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const weekDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7);
+
+    const booking1 = createBooking({
+      date: formatDateLocal(pastDate),
+      timeSlot: 'FM',
+      packageType: 'varm',
+      customerName: 'Demo Användare 1',
+      customerEmail: 'demo1@example.com',
+      customerPhone: '0700000001',
+      paymentMethod: 'creditcard',
+    });
+
+    const booking2 = createBooking({
+      date: formatDateLocal(soonDate),
+      timeSlot: 'EM',
+      packageType: 'kall',
+      customerName: 'Demo Användare 2',
+      customerEmail: 'demo2@example.com',
+      customerPhone: '0700000002',
+      paymentMethod: 'onsite',
+    });
+
+    const booking3 = createBooking({
+      date: formatDateLocal(weekDate),
+      timeSlot: 'kväll',
+      packageType: 'varm',
+      customerName: 'Demo Användare 3',
+      customerEmail: 'demo3@example.com',
+      customerPhone: '0700000003',
+      paymentMethod: 'creditcard',
+    });
+
+    // Save while ignoring duplicates
+    saveBooking(booking1);
+    saveBooking(booking2);
+    saveBooking(booking3);
+  } catch {
+    // no-op for seeding
+  }
 };

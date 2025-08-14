@@ -213,6 +213,25 @@ npm test
 npm run lint
 ```
 
+## 🧪 Demo-data
+
+- يتم توليد 3 حجوزات تجريبية تلقائياً إذا كان `localStorage['bookings']` غير موجود أو فارغ:
+  - أمس: Förmiddag (FM)، paket varm، دفع بطاقة (Betald)
+  - غداً: Eftermiddag (EM)، paket kall، الدفع في المكان (Väntar på betalning)
+  - بعد أسبوع: Kväll، paket varm، دفع بطاقة (Betald)
+
+- لإعادة توليد البيانات:
+  1. افتح المتصفح → DevTools → Console
+  2. نفّذ:
+
+  ```js
+  localStorage.removeItem('bookings');
+  ```
+
+  3. حدّث الصفحة
+
+- التنفيذ: الدالة `seedDemoBookings()` داخل `src/services/bookingService.ts` تُستدعى مرة واحدة عند بدء التطبيق إذا لم توجد حجوزات.
+
 ## 📱 Responsive Design
 
 Applikationen är fullt responsiv och fungerar på:

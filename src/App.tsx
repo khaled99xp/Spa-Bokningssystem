@@ -8,7 +8,7 @@ import './App.css';
 import { formatDateLocal } from './utils/dateUtils';
 import { STORAGE_KEYS, SWEDISH_MONTHS } from './constants';
 import { SwedishHoliday } from './types';
-import { getDayAvailability } from './services/bookingService';
+import { getDayAvailability, seedDemoBookings } from './services/bookingService';
 import { useHolidays } from './hooks/useHolidays';
 
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
@@ -101,6 +101,16 @@ const App: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Seed demo bookings once per fresh load (only if none exist)
+  useEffect(() => {
+    try {
+      const existing = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+      if (!existing || existing === '[]') {
+        seedDemoBookings();
+      }
+    } catch {}
   }, []);
 
   // holidays are loaded via useHolidays

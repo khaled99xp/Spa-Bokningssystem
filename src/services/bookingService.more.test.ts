@@ -23,12 +23,10 @@ describe('bookingService additional tests', () => {
       timeSlot: 'FM',
       packageType: 'varm',
       customerName: 'A',
-      email: 'a@example.com',
-      phone: '1',
-      paymentMethod: 'card',
+      customerEmail: 'a@example.com',
+      customerPhone: '1',
+      paymentMethod: 'creditcard',
       createdAt: new Date().toISOString(),
-      price: 100,
-      status: 'pending',
     };
     // first save
     expect(saveBooking(base)).toBe(true);
@@ -73,18 +71,14 @@ describe('bookingService additional tests', () => {
     const now = new Date('2025-08-13T08:00:00');
     jest.setSystemTime(now);
     const booking = createBooking({
-      bookingNumber: 'temp' as any, // ignored by createBooking signature, but TypeScript workaround
-      // The signature omits bookingNumber; we provide required fields below
-      customerName: 'A' as any,
-      email: 'a@example.com' as any,
-      phone: '1' as any,
-      paymentMethod: 'card' as any,
+      customerName: 'A',
+      customerEmail: 'a@example.com',
+      customerPhone: '1',
+      paymentMethod: 'creditcard',
       date: '2025-08-15',
       timeSlot: 'FM',
       packageType: 'varm',
-      price: 100 as any,
-      status: 'pending' as any,
-    } as any);
+    });
     expect(canCancelBooking(booking)).toBe(true);
   });
 
@@ -93,16 +87,14 @@ describe('bookingService additional tests', () => {
     const now = new Date('2025-08-13T08:00:00');
     jest.setSystemTime(now);
     const booking = createBooking({
-      customerName: 'A' as any,
-      email: 'a@example.com' as any,
-      phone: '1' as any,
-      paymentMethod: 'card' as any,
+      customerName: 'A',
+      customerEmail: 'a@example.com',
+      customerPhone: '1',
+      paymentMethod: 'creditcard',
       date: '2025-08-14',
       timeSlot: 'FM',
       packageType: 'varm',
-      price: 100 as any,
-      status: 'pending' as any,
-    } as any);
+    });
     expect(canCancelBooking(booking)).toBe(false);
   });
 });

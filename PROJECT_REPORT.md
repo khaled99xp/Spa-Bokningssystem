@@ -195,6 +195,17 @@ src/
 - **Snabb laddning** med optimerade assets
 - **Efficient rendering** med React
 - **Mockad fetch i tester** för stabila och snabba tester
+
+## 🧰 Demo-data (Seed)
+
+- För att underlätta granskning تم إضافة توليد بيانات تجريبية تلقائياً:
+  - Bokning 1 (förbi): Igår, Förmiddag (FM), paket varm, Betald
+  - Bokning 2 (låst <48h): Imorgon, Eftermiddag (EM), paket kall, Väntar på betalning
+  - Bokning 3 (framtid): +7 dagar, Kväll, paket varm, Betald
+
+- Mekanism: `seedDemoBookings()` في `src/services/bookingService.ts` تستدعى مرة واحدة عند التشغيل إذا كان `localStorage['bookings']` غير موجود/فارغ.
+
+- إعادة التوليد: إفراغ LocalStorage للمفتاح `bookings` ثم إعادة تحميل الصفحة.
 - **Minimal bundle-storlek**
 
 ## 🐛 Felsökning och Underhåll
