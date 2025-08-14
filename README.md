@@ -93,6 +93,10 @@ npm start
 http://localhost:3000
 ```
 
+## 🎞️ Förhandsvisning (GIF)
+
+![Förhandsvisning](public/videos/spa.gif)
+
 ## 🏗️ Projektstruktur
 
 ```
