@@ -280,5 +280,3 @@ Spa Bokningssystem är ett framgångsrikt projekt som uppfyller alla ursprunglig
 Projektet demonstrerar modern webbutveckling med React och TypeScript, och är redo för produktionsanvändning.
 
 ---
-
-**Utvecklat med ❤️ för professionella spa-upplevelser**
