@@ -351,9 +351,9 @@ const App: React.FC = () => {
             muted
             loop
             playsInline
-            poster="/videos/spa-poster.jpg"
+            poster={(process.env.PUBLIC_URL || '') + '/videos/spa-poster.jpg'}
           >
-            <source src="/videos/spa.mp4" type="video/mp4" />
+            <source src={(process.env.PUBLIC_URL || '') + '/videos/spa.mp4'} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="video-overlay"></div>
@@ -367,7 +367,10 @@ const App: React.FC = () => {
           <div className="header-left">
             <button className="logo" onClick={() => setCurrentView('landing')}>
               <img
-                src={currentView === 'landing' ? '/images/logo-white.svg' : '/images/logo-dark.svg'}
+                src={
+                  (process.env.PUBLIC_URL || '') +
+                  (currentView === 'landing' ? '/images/logo-white.svg' : '/images/logo-dark.svg')
+                }
                 alt="Spa Haven Logo"
                 className="logo-image"
               />

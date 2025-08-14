@@ -9,7 +9,8 @@ interface IconProps {
 
 const Icon: React.FC<IconProps> = React.memo(
   ({ name, size = 20, className = '', color = 'none' }) => {
-    const iconPath = `/icons/${name}.svg`;
+    const publicBase = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+    const iconPath = `${publicBase}/icons/${name}.svg`;
 
     // Check if this is a footer icon
     const isFooterIcon = className.includes('footer-icon');
