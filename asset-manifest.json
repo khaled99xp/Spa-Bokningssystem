@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/Spa-Bokningssystem/static/css/main.b5e51610.css",
-    "main.js": "/Spa-Bokningssystem/static/js/main.cc8cd533.js",
+    "main.js": "/Spa-Bokningssystem/static/js/main.14e9686b.js",
     "static/js/691.53e2b8f2.chunk.js": "/Spa-Bokningssystem/static/js/691.53e2b8f2.chunk.js",
     "static/css/98.75270c22.chunk.css": "/Spa-Bokningssystem/static/css/98.75270c22.chunk.css",
     "static/js/98.c5f4a0ff.chunk.js": "/Spa-Bokningssystem/static/js/98.c5f4a0ff.chunk.js",
@@ -12,7 +12,7 @@
     "static/js/453.0363fb3a.chunk.js": "/Spa-Bokningssystem/static/js/453.0363fb3a.chunk.js",
     "index.html": "/Spa-Bokningssystem/index.html",
     "main.b5e51610.css.map": "/Spa-Bokningssystem/static/css/main.b5e51610.css.map",
-    "main.cc8cd533.js.map": "/Spa-Bokningssystem/static/js/main.cc8cd533.js.map",
+    "main.14e9686b.js.map": "/Spa-Bokningssystem/static/js/main.14e9686b.js.map",
     "691.53e2b8f2.chunk.js.map": "/Spa-Bokningssystem/static/js/691.53e2b8f2.chunk.js.map",
     "98.75270c22.chunk.css.map": "/Spa-Bokningssystem/static/css/98.75270c22.chunk.css.map",
     "98.c5f4a0ff.chunk.js.map": "/Spa-Bokningssystem/static/js/98.c5f4a0ff.chunk.js.map",
@@ -24,6 +24,6 @@
   },
   "entrypoints": [
     "static/css/main.b5e51610.css",
-    "static/js/main.cc8cd533.js"
+    "static/js/main.14e9686b.js"
   ]
 }
