@@ -397,11 +397,3 @@ Detta projekt är licensierat under MIT-licensen.
 3. Committa dina ändringar
 4. Pusha till branchen
 5. Öppna en Pull Request
-
-## 📞 Support
-
-För frågor eller support, kontakta utvecklingsteamet.
-
----
-
-**Utvecklat med ❤️ för professionella spa-upplevelser**
