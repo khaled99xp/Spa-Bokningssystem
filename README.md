@@ -202,10 +202,10 @@ npm test
 ### Tester (översikt)
 
 - `src/services/holidayService.test.ts`: testar `getSwedishHolidays`, `getSwedishHolidaysForMonth`, samt hjälpfunktioner (`isHoliday`, `isMonday`, `isSpaOpen`) med mockad `fetch`.
-- `src/hooks/useHolidays.test.tsx`: testar hooken `useHolidays` لحالات النجاح والفشل.
-- `src/services/bookingService.test.ts` + `src/services/bookingService.more.test.ts`: تغطية منطق الحجز (منع التكرار، توفر الفترات، قاعدة 48 ساعة، الإثنين/العُطل).
-- `src/utils/dateUtils.test.ts`: يختبر `formatDateLocal` و`parseLocalDateString`.
-- `src/App.test.tsx`: يضمن وجود أزرار التنقل الأساسية.
+- `src/hooks/useHolidays.test.tsx`: testar hooken `useHolidays` för både lyckade och misslyckade hämtningar.
+- `src/services/bookingService.test.ts` + `src/services/bookingService.more.test.ts`: täcker bokningslogik (förhindrar dubbletter, tillgänglighet, 48h-regeln, måndagar/helgdagar).
+- `src/utils/dateUtils.test.ts`: testar `formatDateLocal` och `parseLocalDateString`.
+- `src/App.test.tsx`: säkerställer att navigationsknapparna renderas.
 
 ### Lint-kontroll
 
@@ -213,24 +213,24 @@ npm test
 npm run lint
 ```
 
-## 🧪 Demo-data
+## 🧪 Demodata
 
-- يتم توليد 3 حجوزات تجريبية تلقائياً إذا كان `localStorage['bookings']` غير موجود أو فارغ:
-  - أمس: Förmiddag (FM)، paket varm، دفع بطاقة (Betald)
-  - غداً: Eftermiddag (EM)، paket kall، الدفع في المكان (Väntar på betalning)
-  - بعد أسبوع: Kväll، paket varm، دفع بطاقة (Betald)
+- Tre demobokningar genereras automatiskt om `localStorage['bookings']` saknas eller är tom:
+  - Igår: Förmiddag (FM), paket varm, kortbetalning (Betald)
+  - Imorgon: Eftermiddag (EM), paket kall, betalning på plats (Väntar på betalning)
+  - Om en vecka: Kväll, paket varm, kortbetalning (Betald)
 
-- لإعادة توليد البيانات:
-  1. افتح المتصفح → DevTools → Console
-  2. نفّذ:
+- För att återskapa demodata:
+  1. Öppna webbläsaren → DevTools → Console
+  2. Kör:
 
   ```js
   localStorage.removeItem('bookings');
   ```
 
-  3. حدّث الصفحة
+  3. Ladda om sidan
 
-- التنفيذ: الدالة `seedDemoBookings()` داخل `src/services/bookingService.ts` تُستدعى مرة واحدة عند بدء التطبيق إذا لم توجد حجوزات.
+- Implementering: Funktionen `seedDemoBookings()` i `src/services/bookingService.ts` körs en gång vid appstart om inga bokningar finns.
 
 ## 📱 Responsive Design
 
